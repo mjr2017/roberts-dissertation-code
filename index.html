@@ -39,7 +39,8 @@
       touch-action: manipulation;
     }
 
-    #confirm-modal {
+    #confirm-modal,
+    #token-modal {
       position: fixed;
       inset: 0;
       z-index: 60;
@@ -93,6 +94,7 @@
 
     input[type="text"],
     input[type="number"],
+    input[type="password"],
     select,
     textarea {
       border: 1px solid var(--border-sage);
@@ -102,6 +104,7 @@
     }
     input[type="text"]:focus,
     input[type="number"]:focus,
+    input[type="password"]:focus,
     select:focus,
     textarea:focus {
       outline: none;
@@ -702,6 +705,17 @@
     </div>
   </div>
 
+  <div id="token-modal" class="hidden">
+    <div class="bg-white border border-[#1b4332] max-w-md w-full p-5 shadow-lg">
+      <h3 class="text-base font-bold text-[#1b4332] mb-2">Admin Unlock</h3>
+      <input id="token-input" type="password" placeholder="Paste GitHub token (github_pat_...)" class="w-full px-2.5 py-1.5 text-sm mb-4" />
+      <div class="flex justify-end gap-2">
+        <button id="token-cancel" type="button" class="btn-secondary px-3 py-1.5 text-xs">Cancel</button>
+        <button id="token-ok" type="button" class="btn-primary px-3 py-1.5 text-xs font-bold">Unlock</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 0. SAFE DOM HELPERS (ZERO NULL ERRORS)
@@ -744,6 +758,103 @@
     // 1. CONSTANTS & EXACT 28-PART INSTRUMENTATION
     // =========================================================================
     const STORAGE_KEY = 'orch_studio_v5_vectors';
+    const GH_OWNER = 'mjr2017';
+    const GH_REPO = 'YOUR_REPO_NAME';
+    const GH_BRANCH = 'main';
+    const GH_FILE = 'data.json';
+
+    let ghToken = sessionStorage.getItem('gh_admin_token') || '';
+    let isAdmin = Boolean(ghToken);
+    let ghSyncTimer = null;
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => (bin += String.fromCharCode(b)));
+      return btoa(bin);
+    }
+
+    async function loadPublicData() {
+      try {
+        const res = await fetch(`./${GH_FILE}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return false;
+        const data = await res.json();
+        if (data && Array.isArray(data.pieces)) {
+          state.pieces = data.pieces;
+          if (typeof data.workspaceNotes === 'string') {
+            state.workspaceNotes = data.workspaceNotes;
+            setVal('workspace-notes', state.workspaceNotes);
+          }
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function verifyToken(token) {
+      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json'
+        }
+      });
+      if (!res.ok) return false;
+      const repo = await res.json();
+      return Boolean(repo.permissions && repo.permissions.push);
+    }
+
+    async function publishDataToGitHub(payload, commitMsg = 'Update data.json') {
+      if (!isAdmin || !ghToken) return;
+      const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}`;
+      const headers = {
+        Authorization: `Bearer ${ghToken}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      let sha;
+      const getRes = await fetch(`${url}?ref=${GH_BRANCH}&t=${Date.now()}`, { headers });
+      if (getRes.ok) sha = (await getRes.json()).sha;
+
+      const body = {
+        message: commitMsg,
+        content: toBase64Utf8(JSON.stringify(payload, null, 2)),
+        branch: GH_BRANCH
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
+      if (!putRes.ok) {
+        showToast('GitHub sync failed. Check repo name and token permissions.');
+        return;
+      }
+      showToast('Published to GitHub (live in ~1 min).');
+    }
+
+    function applyLockState() {
+      const hideIds = [
+        'btn-load-demo', 'btn-add-random', 'btn-clear-all',
+        'btn-new-piece', 'btn-save-piece', 'btn-save-open-hm',
+        'btn-auto-normvec', 'btn-append-chunk'
+      ];
+      hideIds.forEach(id => {
+        const el = $(id);
+        if (el) el.classList.toggle('hidden', !isAdmin);
+      });
+
+      const imp = $('input-import-json');
+      if (imp && imp.parentElement) imp.parentElement.classList.toggle('hidden', !isAdmin);
+
+      document.querySelectorAll('[data-act="delete"]').forEach(el => {
+        el.classList.toggle('hidden', !isAdmin);
+      });
+
+      document.querySelectorAll('#tab-entry input:not(#sidebar-search), #tab-entry select, #tab-entry textarea, #workspace-notes, #hm-piece-notes').forEach(el => {
+        el.disabled = !isAdmin;
+      });
+
+      setText('btn-admin-lock', isAdmin ? 'Lock Data' : 'Unlock Data');
+    }
     const PC_LABELS = ['C', 'C#/Db', 'D', 'D#/Eb', 'E', 'F', 'F#/Gb', 'G', 'G#/Ab', 'A', 'A#/Bb', 'B'];
 
     const LAYER_LABELS = {
@@ -832,14 +943,18 @@
     }
 
     function safeSaveState() {
+      if (!isAdmin) return;
+      const payload = {
+        pieces: state.pieces,
+        workspaceNotes: state.workspaceNotes
+      };
       try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          pieces: state.pieces,
-          workspaceNotes: state.workspaceNotes
-        }));
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {
         // Sandboxed iframe or private browsing fallback
       }
+      clearTimeout(ghSyncTimer);
+      ghSyncTimer = setTimeout(() => publishDataToGitHub(payload), 1500);
     }
 
     // =========================================================================
@@ -1729,6 +1844,7 @@
             populateHeatmapSelect(id);
             switchTab('heatmap');
           } else if (act === 'delete') {
+            if (!isAdmin) return;
             const target = state.pieces.find(x => x.id === id);
             if (!target) return;
             openConfirm('Delete Piece', `Remove "${target.title}" from ${target.corpus}?`, () => {
@@ -1741,6 +1857,7 @@
           }
         });
       });
+      applyLockState();
     }
 
     function getFormPieceSnapshot() {
@@ -1923,6 +2040,7 @@
     }
 
     function saveCurrentPiece(openHeatmapAfter = false) {
+      if (!isAdmin) return;
       const snap = getFormPieceSnapshot();
       if (!snap.title) {
         showToast('Enter a title before saving.');
@@ -2229,7 +2347,7 @@
       }
 
       if (hmNotesEl) {
-        hmNotesEl.disabled = false;
+        hmNotesEl.disabled = !isAdmin;
         hmNotesEl.value = piece.notes || '';
       }
       setText('hm-notes-label', `Piece Notes — ${piece.title}`);
@@ -2639,7 +2757,7 @@
     // =========================================================================
     // 12. EVENT WIRING & INITIALIZATION (NULL-SAFE)
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       safeLoadState();
 
       // Workspace Notes
@@ -2904,13 +3022,61 @@
         showToast('Exported CSV.');
       });
 
-      // Initial load
-      if (state.pieces.length > 0) {
-        loadPieceIntoForm(state.pieces[0].id);
-        refreshAllUI();
-      } else {
+      // Admin unlock / lock modal wiring
+      on('btn-admin-lock', 'click', () => {
+        if (isAdmin) {
+          ghToken = '';
+          isAdmin = false;
+          sessionStorage.removeItem('gh_admin_token');
+          applyLockState();
+          showToast('Data locked.');
+        } else {
+          setVal('token-input', '');
+          const modal = $('token-modal');
+          if (modal) modal.classList.remove('hidden');
+          const inp = $('token-input');
+          if (inp) inp.focus();
+        }
+      });
+
+      on('token-cancel', 'click', () => {
+        const modal = $('token-modal');
+        if (modal) modal.classList.add('hidden');
+      });
+
+      const submitToken = async () => {
+        const entered = getVal('token-input').trim();
+        if (!entered) return;
+        const valid = await verifyToken(entered);
+        if (!valid) {
+          showToast('Invalid token or missing write access.');
+          return;
+        }
+        ghToken = entered;
+        isAdmin = true;
+        sessionStorage.setItem('gh_admin_token', entered);
+        const modal = $('token-modal');
+        if (modal) modal.classList.add('hidden');
+        applyLockState();
+        showToast('Admin editing unlocked.');
+      };
+
+      on('token-ok', 'click', submitToken);
+      on('token-input', 'keydown', e => {
+        if (e.key === 'Enter') submitToken();
+      });
+
+      // Initial load from public data.json
+      const loaded = await loadPublicData();
+      if (!loaded && state.pieces.length === 0) {
         loadRandomDemoCorpus(true);
       }
+      if (state.pieces.length > 0) {
+        loadPieceIntoForm(state.pieces[0].id);
+      }
+      refreshAllUI();
+      applyLockState();
+      if (!isAdmin) switchTab('heatmap');
     });
   </script>
 </body>
