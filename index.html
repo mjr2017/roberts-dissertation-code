@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Micah Roberts PhD Dissertation Work</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --pastel-1: #f2f8f3;
+      --pastel-2: #e4f1e7;
+      --pastel-3: #d4e8d8;
+      --border-sage: #b9d4be;
+      --forest-dark: #143628;
+      --forest-main: #1b4332;
+      --forest-mid: #234e38;
+      --ink: #13221a;
+      --ink-muted: #3d5246;
+    }
+
+    * {
+      font-family: 'Times New Roman', Times, Georgia, serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Fallback rules so modals, tooltips, and tabs work reliably even if CDN CSS is delayed/blocked */
+    .hidden {
+      display: none !important;
+    }
+
+    button, select, input, label, summary {
+      touch-action: manipulation;
+    }
+
+    #confirm-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(20, 54, 40, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #hm-tooltip {
+      position: fixed;
+      z-index: 55;
+      pointer-events: none;
+      background-color: #ffffff;
+      border: 1px solid var(--forest-main);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      padding: 0.75rem;
+      width: 20rem;
+      max-width: calc(100vw - 16px);
+      color: var(--ink);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 65;
+      background-color: var(--forest-main);
+      color: #ffffff;
+      border: 1px solid var(--forest-dark);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.8rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .canvas-scroll::-webkit-scrollbar {
+      height: 10px;
+      width: 10px;
+    }
+    .canvas-scroll::-webkit-scrollbar-track {
+      background: var(--pastel-1);
+    }
+    .canvas-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-sage);
+      border-radius: 2px;
+    }
+    .canvas-scroll::-webkit-scrollbar-thumb:hover {
+      background: var(--forest-mid);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      border: 1px solid var(--border-sage);
+      background-color: var(--bg-white);
+      color: var(--ink);
+      border-radius: 2px;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--forest-main);
+    }
+
+    .btn-primary {
+      background-color: var(--forest-main);
+      color: #ffffff;
+      border: 1px solid var(--forest-main);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background-color: var(--forest-dark);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--forest-main);
+      border: 1px solid var(--border-sage);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background-color: var(--pastel-1);
+      border-color: var(--forest-mid);
+    }
+
+    .btn-danger {
+      background-color: #ffffff;
+      color: #991b1b;
+      border: 1px solid #d6a5a5;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .btn-danger:hover {
+      background-color: #fdf2f2;
+    }
+
+    .panel {
+      background-color: #ffffff;
+      border: 1px solid var(--border-sage);
+      border-radius: 2px;
+    }
+
+    .panel-pastel {
+      background-color: var(--pastel-1);
+      border: 1px solid var(--border-sage);
+      border-radius: 2px;
+    }
+
+    .tab-active {
+      border-bottom: 2px solid var(--forest-main);
+      color: var(--forest-main);
+      font-weight: 700;
+    }
+    .tab-inactive {
+      border-bottom: 2px solid transparent;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+    .tab-inactive:hover {
+      color: var(--forest-main);
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER & NAVIGATION                                               -->
+  <!-- ===================================================================== -->
+  <header class="border-b border-[#b9d4be] bg-white sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-baseline gap-2.5">
+        <h1 class="text-xl sm:text-2xl font-bold tracking-normal text-[#1b4332] leading-tight">
+          Micah Roberts PhD Dissertation Work
+        </h1>
+        <div class="flex items-center gap-1.5 text-xs text-[#3d5246]">
+          <span id="hdr-bbb-badge" class="px-2 py-0.5 bg-[#f2f8f3] border border-[#b9d4be]">BBB: 0</span>
+          <span id="hdr-tsa-badge" class="px-2 py-0.5 bg-[#f2f8f3] border border-[#b9d4be]">TSA: 0</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button id="btn-load-demo" type="button" class="btn-secondary px-2.5 py-1.5 transition-colors">Load Demo</button>
+        <button id="btn-add-random" type="button" class="btn-primary px-2.5 py-1.5 transition-colors">+ Random</button>
+        <button id="btn-export-json" type="button" class="btn-secondary px-2.5 py-1.5 transition-colors">Export JSON</button>
+        <label class="btn-secondary px-2.5 py-1.5 transition-colors cursor-pointer inline-block">
+          Import JSON
+          <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button id="btn-clear-all" type="button" class="btn-danger px-2.5 py-1.5 transition-colors">Clear All</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-4 border-t border-[#d4e8d8] bg-[#f2f8f3] flex items-center gap-1 sm:gap-2 overflow-x-auto">
+      <button type="button" data-tab="entry" class="tab-btn tab-active px-3.5 py-2.5 text-sm whitespace-nowrap">1. Data</button>
+      <button type="button" data-tab="heatmap" class="tab-btn tab-inactive px-3.5 py-2.5 text-sm whitespace-nowrap">2. Heatmap</button>
+      <button type="button" data-tab="analytics" class="tab-btn tab-inactive px-3.5 py-2.5 text-sm whitespace-nowrap">3. Analytics</button>
+      <button type="button" data-tab="matrices" class="tab-btn tab-inactive px-3.5 py-2.5 text-sm whitespace-nowrap">4. Matrices</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE                                                        -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-4 py-4 space-y-4">
+
+    <!-- Collapsible Auto-Saved Workspace Notes -->
+    <details class="panel">
+      <summary class="px-3.5 py-2 bg-[#e4f1e7] border-b border-[#b9d4be] text-sm font-bold text-[#1b4332] cursor-pointer select-none flex items-center justify-between">
+        <span>Workspace Notes</span>
+        <span class="text-xs font-normal text-[#3d5246]">Auto-saved</span>
+      </summary>
+      <div class="p-3 bg-white">
+        <textarea id="workspace-notes" rows="3" placeholder="Notes..." class="w-full p-2.5 text-sm leading-relaxed"></textarea>
+      </div>
+    </details>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: DATA                                                         -->
+    <!-- =================================================================== -->
+    <section id="tab-entry" class="tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- Left Sidebar: Saved Pieces -->
+        <aside class="lg:col-span-3 panel flex flex-col">
+          <div class="p-2.5 bg-[#e4f1e7] border-b border-[#b9d4be] flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-[#1b4332]">Pieces</h2>
+            <button id="btn-new-piece" type="button" class="btn-primary px-2.5 py-1 text-xs">+ New</button>
+          </div>
+          <div class="p-2 border-b border-[#d4e8d8] space-y-2 bg-[#f2f8f3]">
+            <input id="sidebar-search" type="text" placeholder="Search..." class="w-full px-2.5 py-1.5 text-xs" />
+            <div class="flex items-center gap-1">
+              <button type="button" data-filter="ALL" class="sidebar-filter-btn flex-1 py-1.5 text-xs font-bold bg-[#1b4332] text-white border border-[#1b4332]">All</button>
+              <button type="button" data-filter="BBB" class="sidebar-filter-btn flex-1 py-1.5 text-xs bg-white border border-[#b9d4be] text-[#13221a] hover:bg-[#e4f1e7]">BBB</button>
+              <button type="button" data-filter="TSA" class="sidebar-filter-btn flex-1 py-1.5 text-xs bg-white border border-[#b9d4be] text-[#13221a] hover:bg-[#e4f1e7]">TSA</button>
+            </div>
+          </div>
+          <div id="pieces-sidebar-list" class="p-2 space-y-2 max-h-[75vh] overflow-y-auto bg-white">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+
+        <!-- Right Main Form: Piece Editor -->
+        <div class="lg:col-span-9 space-y-4">
+          <div class="panel p-3.5 sm:p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#d4e8d8]">
+              <h2 id="editor-heading" class="text-base font-bold text-[#1b4332]">New Piece</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="mismatch-warning" class="hidden text-xs px-2 py-0.5 border border-[#b9d4be] bg-[#f2f8f3] text-[#991b1b]">
+                  Measure count mismatch
+                </span>
+                <button id="btn-save-piece" type="button" class="btn-secondary px-3 py-1.5 text-xs font-bold">Save</button>
+                <button id="btn-save-open-hm" type="button" class="btn-primary px-3 py-1.5 text-xs font-bold">Save &amp; Heatmap</button>
+              </div>
+            </div>
+
+            <!-- Metadata Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-4">
+              <div class="sm:col-span-4">
+                <label for="f-title" class="block text-xs font-bold text-[#1b4332] mb-1">Title</label>
+                <input id="f-title" type="text" class="w-full px-2.5 py-1.5 text-sm" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="f-composer" class="block text-xs font-bold text-[#1b4332] mb-1">Composer</label>
+                <input id="f-composer" type="text" class="w-full px-2.5 py-1.5 text-sm" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="f-corpus" class="block text-xs font-bold text-[#1b4332] mb-1">Corpus</label>
+                <select id="f-corpus" class="w-full px-2.5 py-1.5 text-sm">
+                  <option value="BBB">BBB</option>
+                  <option value="TSA">TSA</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="f-binwidth" class="block text-xs font-bold text-[#1b4332] mb-1">Bin Width</label>
+                <input id="f-binwidth" type="number" step="0.01" min="0.01" max="1" value="0.05" class="w-full px-2.5 py-1.5 text-sm" />
+              </div>
+              <div class="sm:col-span-8">
+                <label for="f-rehearsal" class="block text-xs font-bold text-[#1b4332] mb-1">Rehearsal Marks</label>
+                <input id="f-rehearsal" type="text" placeholder="Beginning:1, A:13, B:25" class="w-full px-2.5 py-1.5 text-sm" />
+              </div>
+              <div class="sm:col-span-4 flex items-end pb-1.5">
+                <label class="inline-flex items-center gap-2 text-xs text-[#13221a] cursor-pointer select-none">
+                  <input id="f-autonorm" type="checkbox" checked class="accent-[#1b4332]" />
+                  <span>Auto-normalize vectors</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Per-Piece Notes -->
+            <div class="mb-4">
+              <label for="f-notes" class="block text-xs font-bold text-[#1b4332] mb-1">Piece Notes</label>
+              <textarea id="f-notes" rows="2" placeholder="Notes for this piece..." class="w-full p-2 text-sm"></textarea>
+            </div>
+
+            <!-- Whole-Piece Normative Pitch Vector -->
+            <div class="mb-4 panel-pastel p-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label for="f-normvec" class="text-xs font-bold text-[#1b4332]">Normative Pitch Vector</label>
+                  <span id="badge-normvec" class="text-xs px-1.5 py-0.5 border border-[#b9d4be] bg-white text-[#13221a]">Auto</span>
+                </div>
+                <button id="btn-auto-normvec" type="button" class="btn-secondary px-2 py-1 text-xs">Auto-Avg from V. Pitch</button>
+              </div>
+              <input id="f-normvec" type="text" placeholder="[0.02, 0.04, ...]" class="w-full px-2.5 py-1.5 text-xs" />
+              <div id="normvec-keys-summary" class="text-xs text-[#3d5246] mt-1">Top pitch classes: —</div>
+            </div>
+
+            <!-- Horizontal Variables (3) -->
+            <div class="mb-4">
+              <h3 class="text-xs font-bold uppercase tracking-wide text-[#1b4332] mb-2 pb-1 border-b border-[#d4e8d8]">Horizontal (28 Parts)</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="panel-pastel p-2.5">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="f-hpitch" class="text-xs font-bold text-[#1b4332]">H. Pitch</label>
+                    <span id="badge-hpitch" class="text-xs px-1.5 py-0.5 border border-[#b9d4be] bg-white">0/28</span>
+                  </div>
+                  <textarea id="f-hpitch" rows="4" class="w-full p-2 text-xs"></textarea>
+                </div>
+
+                <div class="panel-pastel p-2.5">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="f-htimbre" class="text-xs font-bold text-[#1b4332]">H. Timbre</label>
+                    <span id="badge-htimbre" class="text-xs px-1.5 py-0.5 border border-[#b9d4be] bg-white">0/28</span>
+                  </div>
+                  <textarea id="f-htimbre" rows="4" class="w-full p-2 text-xs"></textarea>
+                </div>
+
+                <div class="panel-pastel p-2.5">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="f-hphys" class="text-xs font-bold text-[#1b4332]">H. Physicality</label>
+                    <span id="badge-hphys" class="text-xs px-1.5 py-0.5 border border-[#b9d4be] bg-white">0/28</span>
+                  </div>
+                  <textarea id="f-hphys" rows="4" class="w-full p-2 text-xs"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vertical Variables (3) -->
+            <div class="mb-4">
+              <h3 class="text-xs font-bold uppercase tracking-wide text-[#1b4332] mb-2 pb-1 border-b border-[#d4e8d8]">Vertical (Measures)</h3>
+              <div class="space-y-3">
+                <div class="panel-pastel p-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <label for="f-vpitch" class="text-xs font-bold text-[#1b4332]">V. Pitch</label>
+                    <div class="flex items-center gap-2">
+                      <span id="summary-vpitch" class="text-xs text-[#3d5246]"></span>
+                      <span id="badge-vpitch" class="text-xs px-1.5 py-0.5 border border-[#b9d4be] bg-white">0</span>
+                    </div>
+                  </div>
+                  <textarea id="f-vpitch" rows="2" class="w-full p-2 text-xs"></textarea>
+                </div>
+
+                <div class="panel-pastel p-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <label for="f-vtimbre" class="text-xs font-bold text-[#1b4332]">V. Timbre</label>
+                    <span id="badge-vtimbre" class="text-xs px-1.5 py-0.5 border border-[#b9d4be] bg-white">0</span>
+                  </div>
+                  <textarea id="f-vtimbre" rows="2" class="w-full p-2 text-xs"></textarea>
+                </div>
+
+                <div class="panel-pastel p-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <label for="f-vgroup" class="text-xs font-bold text-[#1b4332]">V. Grouping</label>
+                    <span id="badge-vgroup" class="text-xs px-1.5 py-0.5 border border-[#b9d4be] bg-white">0</span>
+                  </div>
+                  <textarea id="f-vgroup" rows="2" class="w-full p-2 text-xs"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Chunk Appender -->
+            <details class="panel-pastel">
+              <summary class="px-3 py-2 text-xs font-bold text-[#1b4332] cursor-pointer select-none hover:bg-[#e4f1e7]">
+                Chunk Appender
+              </summary>
+              <div class="p-3 border-t border-[#b9d4be] space-y-2 bg-white">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                  <div>
+                    <label for="chunk-vpitch" class="block text-xs font-bold text-[#1b4332] mb-1">V. Pitch</label>
+                    <textarea id="chunk-vpitch" rows="2" class="w-full p-2 text-xs"></textarea>
+                  </div>
+                  <div>
+                    <label for="chunk-vtimbre" class="block text-xs font-bold text-[#1b4332] mb-1">V. Timbre</label>
+                    <textarea id="chunk-vtimbre" rows="2" class="w-full p-2 text-xs"></textarea>
+                  </div>
+                  <div>
+                    <label for="chunk-vgroup" class="block text-xs font-bold text-[#1b4332] mb-1">V. Grouping</label>
+                    <textarea id="chunk-vgroup" rows="2" class="w-full p-2 text-xs"></textarea>
+                  </div>
+                </div>
+                <div class="flex justify-end">
+                  <button id="btn-append-chunk" type="button" class="btn-primary px-3 py-1.5 text-xs font-bold">+ Append</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Parsed Preview -->
+          <details class="panel">
+            <summary class="px-4 py-2 bg-[#e4f1e7] text-xs font-bold text-[#1b4332] cursor-pointer select-none">
+              Parsed Preview
+            </summary>
+            <div class="p-3 border-t border-[#b9d4be]">
+              <div class="flex items-center gap-2 mb-3">
+                <button type="button" data-prevtab="h" class="prev-subtab px-3 py-1.5 text-xs font-bold bg-[#1b4332] text-white border border-[#1b4332]">Horizontal (28)</button>
+                <button type="button" data-prevtab="v" class="prev-subtab px-3 py-1.5 text-xs bg-white border border-[#b9d4be] text-[#13221a] hover:bg-[#f2f8f3]">Vertical (Measures)</button>
+              </div>
+              <div id="preview-h-panel" class="overflow-x-auto max-h-80 border border-[#b9d4be]"></div>
+              <div id="preview-v-panel" class="hidden overflow-x-auto max-h-80 border border-[#b9d4be]"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: HEATMAP                                                      -->
+    <!-- =================================================================== -->
+    <section id="tab-heatmap" class="tab-panel hidden space-y-4">
+      <!-- Control Bar -->
+      <div class="panel-pastel p-3.5 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <div class="lg:col-span-2">
+            <label for="hm-piece" class="block text-xs font-bold text-[#1b4332] mb-1">Piece</label>
+            <select id="hm-piece" class="w-full px-2.5 py-1.5 text-sm"></select>
+          </div>
+          <div>
+            <label for="hm-mode" class="block text-xs font-bold text-[#1b4332] mb-1">Comparison</label>
+            <select id="hm-mode" class="w-full px-2.5 py-1.5 text-sm">
+              <option value="same">Same Corpus</option>
+              <option value="other">Other Corpus</option>
+              <option value="stacked">Stacked</option>
+              <option value="diff">Difference</option>
+            </select>
+          </div>
+          <div>
+            <label for="hm-layer" class="block text-xs font-bold text-[#1b4332] mb-1">Variable Layer</label>
+            <select id="hm-layer" class="w-full px-2.5 py-1.5 text-sm">
+              <option value="combined">Combined (All 6)</option>
+              <option value="horizontal">Horizontal Only (3)</option>
+              <option value="vertical">Vertical Only (3)</option>
+              <option value="hPitch">H. Pitch</option>
+              <option value="hTimbre">H. Timbre</option>
+              <option value="hPhys">H. Physicality</option>
+              <option value="vPitch">V. Pitch</option>
+              <option value="vTimbre">V. Timbre</option>
+              <option value="vGroup">V. Grouping</option>
+            </select>
+          </div>
+          <div>
+            <label for="hm-refnorm" class="block text-xs font-bold text-[#1b4332] mb-1">Pitch Reference</label>
+            <select id="hm-refnorm" class="w-full px-2.5 py-1.5 text-sm">
+              <option value="piece">Piece Norm</option>
+              <option value="corpus">Corpus Mean</option>
+            </select>
+          </div>
+          <div>
+            <label for="hm-smooth" class="block text-xs font-bold text-[#1b4332] mb-1">Smoothing</label>
+            <select id="hm-smooth" class="w-full px-2.5 py-1.5 text-sm">
+              <option value="none">None</option>
+              <option value="full" selected>Full (±2)</option>
+              <option value="family">Family (±2)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[#d4e8d8] text-xs">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div class="flex items-center gap-1.5">
+              <label for="hm-scale" class="font-bold text-[#1b4332]">Scale:</label>
+              <select id="hm-scale" class="px-2 py-1 text-xs">
+                <option value="relative">Relative</option>
+                <option value="fixed">Fixed (±2.5σ)</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="hm-valmode" class="font-bold text-[#1b4332]">Display:</label>
+              <select id="hm-valmode" class="px-2 py-1 text-xs">
+                <option value="z">Z-Score</option>
+                <option value="pct">Percentile</option>
+                <option value="raw">Raw</option>
+              </select>
+            </div>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none py-1">
+              <input id="hm-loocv" type="checkbox" checked class="accent-[#1b4332]" />
+              <span class="font-bold text-[#1b4332]">LOOCV</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none py-1">
+              <input id="hm-numbers" type="checkbox" class="accent-[#1b4332]" />
+              <span class="font-bold text-[#1b4332]">Show Values</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none py-1">
+              <input id="hm-greyscale" type="checkbox" class="accent-[#1b4332]" />
+              <span class="font-bold text-[#1b4332]">Greyscale</span>
+            </label>
+            <div class="flex items-center gap-2 py-1">
+              <label for="hm-zoom" class="font-bold text-[#1b4332]">Zoom:</label>
+              <input id="hm-zoom" type="range" min="2" max="48" step="1" value="20" class="w-28 sm:w-32 accent-[#1b4332]" />
+              <span id="hm-zoom-val" class="text-xs text-[#3d5246] w-9">20px</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-hm-png" type="button" class="btn-secondary px-3 py-1.5 text-xs">Export PNG</button>
+            <button id="btn-hm-csv" type="button" class="btn-secondary px-3 py-1.5 text-xs">Export CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Stat Strip & Color Legend -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div id="hm-stats-strip" class="md:col-span-7 panel px-3.5 py-2 flex flex-wrap items-center gap-3 text-xs">
+          <!-- Populated by JS -->
+        </div>
+        <div class="md:col-span-5 panel px-3.5 py-2 flex items-center justify-between gap-3 text-xs">
+          <span id="hm-legend-min" class="font-bold text-[#b91c1c] whitespace-nowrap">Min Fit (Red)</span>
+          <div id="hm-legend-bar" class="flex-1 h-3 border border-[#9ca3af]" style="background: linear-gradient(to right, #b91c1c, #ffffff, #15803d);"></div>
+          <span id="hm-legend-max" class="font-bold text-[#15803d] whitespace-nowrap">Max Fit (Green)</span>
+        </div>
+      </div>
+
+      <!-- Canvas Display Area -->
+      <div class="space-y-4">
+        <div class="panel overflow-hidden">
+          <div id="hm-title-1" class="px-3.5 py-2 bg-[#e4f1e7] border-b border-[#b9d4be] text-sm font-bold text-[#1b4332] flex flex-wrap items-center justify-between gap-2">
+            <span id="hm-title-1-text">Heatmap</span>
+            <span id="hm-subtitle-1" class="font-normal text-xs text-[#3d5246]"></span>
+          </div>
+          <div id="hm-scroll-1" class="canvas-scroll overflow-x-auto overflow-y-hidden bg-white p-2">
+            <canvas id="hm-canvas-1" class="block"></canvas>
+          </div>
+        </div>
+
+        <div id="hm-card-2" class="hidden panel overflow-hidden">
+          <div id="hm-title-2" class="px-3.5 py-2 bg-[#e4f1e7] border-b border-[#b9d4be] text-sm font-bold text-[#1b4332] flex flex-wrap items-center justify-between gap-2">
+            <span id="hm-title-2-text">Other Corpus</span>
+            <span id="hm-subtitle-2" class="font-normal text-xs text-[#3d5246]"></span>
+          </div>
+          <div id="hm-scroll-2" class="canvas-scroll overflow-x-auto overflow-y-hidden bg-white p-2">
+            <canvas id="hm-canvas-2" class="block"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editable Piece Notes Below Heatmap -->
+      <div class="panel">
+        <div class="px-3.5 py-2 bg-[#e4f1e7] border-b border-[#b9d4be] text-sm font-bold text-[#1b4332] flex items-center justify-between">
+          <span id="hm-notes-label">Piece Notes</span>
+          <span class="text-xs font-normal text-[#3d5246]">Synced</span>
+        </div>
+        <div class="p-3 bg-white">
+          <textarea id="hm-piece-notes" rows="3" placeholder="Notes for this piece..." class="w-full p-2.5 text-sm leading-relaxed"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: ANALYTICS                                                    -->
+    <!-- =================================================================== -->
+    <section id="tab-analytics" class="tab-panel hidden space-y-4">
+      <div id="analytics-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Corpus Pitch Profile Comparison (C–B) -->
+      <div class="panel p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-[#d4e8d8]">
+          <h2 class="text-sm font-bold text-[#1b4332]">Corpus Pitch Profiles (C–B)</h2>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 bg-[#1b4332] inline-block"></span>BBB</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 bg-[#6fa884] inline-block"></span>TSA</span>
+            <span id="pitch-profile-dist" class="px-2 py-0.5 bg-[#f2f8f3] border border-[#b9d4be] text-[#13221a]">Manhattan Dist: —</span>
+          </div>
+        </div>
+        <div id="pitch-profile-chart" class="grid grid-cols-12 gap-1.5 sm:gap-2 items-end h-44 pt-4 pb-1 px-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Cross-Corpus Fit Table -->
+      <div class="panel overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-[#b9d4be] bg-[#e4f1e7] flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-[#1b4332]">Cross-Corpus Fit (LOOCV)</h2>
+          <div class="flex items-center gap-2">
+            <span id="analytics-refnorm-badge" class="text-xs px-2 py-1 bg-white border border-[#b9d4be] text-[#13221a]">Ref: Piece Norm</span>
+            <button id="btn-export-analytics-csv" type="button" class="btn-secondary px-3 py-1.5 text-xs">Export CSV</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#f2f8f3] border-b border-[#b9d4be] text-[#1b4332]">
+                <th data-sort="title" class="sort-th py-2 px-3 font-bold cursor-pointer hover:bg-[#e4f1e7] whitespace-nowrap">Title ⇅</th>
+                <th data-sort="corpus" class="sort-th py-2 px-2 font-bold cursor-pointer hover:bg-[#e4f1e7] whitespace-nowrap">Corpus ⇅</th>
+                <th data-sort="measures" class="sort-th py-2 px-2 font-bold cursor-pointer hover:bg-[#e4f1e7] text-right whitespace-nowrap">mm. ⇅</th>
+                <th class="py-2 px-2 font-bold text-right whitespace-nowrap">H. Pitch (B/T)</th>
+                <th class="py-2 px-2 font-bold text-right whitespace-nowrap">H. Timbre (B/T)</th>
+                <th class="py-2 px-2 font-bold text-right whitespace-nowrap">H. Phys (B/T)</th>
+                <th class="py-2 px-2 font-bold text-right whitespace-nowrap">V. Pitch (B/T)</th>
+                <th class="py-2 px-2 font-bold text-right whitespace-nowrap">V. Timbre (B/T)</th>
+                <th class="py-2 px-2 font-bold text-right whitespace-nowrap">V. Group (B/T)</th>
+                <th data-sort="overallDelta" class="sort-th py-2 px-3 font-bold cursor-pointer hover:bg-[#e4f1e7] text-center whitespace-nowrap">Winner ⇅</th>
+                <th class="py-2 px-3 font-bold text-right whitespace-nowrap">Action</th>
+              </tr>
+            </thead>
+            <tbody id="analytics-tbody" class="divide-y divide-[#d4e8d8]">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: MATRICES                                                     -->
+    <!-- =================================================================== -->
+    <section id="tab-matrices" class="tab-panel hidden space-y-4">
+      <div class="panel-pastel p-3.5 flex flex-wrap items-end justify-between gap-3">
+        <div class="flex flex-wrap items-end gap-3">
+          <div>
+            <label for="mx-corpus" class="block text-xs font-bold text-[#1b4332] mb-1">Corpus</label>
+            <select id="mx-corpus" class="px-2.5 py-1.5 text-sm">
+              <option value="BBB">BBB</option>
+              <option value="TSA">TSA</option>
+            </select>
+          </div>
+          <div>
+            <label for="mx-var" class="block text-xs font-bold text-[#1b4332] mb-1">Variable</label>
+            <select id="mx-var" class="px-2.5 py-1.5 text-sm">
+              <option value="vPitch">V. Pitch</option>
+              <option value="vTimbre">V. Timbre</option>
+              <option value="vGroup">V. Grouping</option>
+            </select>
+          </div>
+          <div>
+            <label for="mx-view" class="block text-xs font-bold text-[#1b4332] mb-1">Metric</label>
+            <select id="mx-view" class="px-2.5 py-1.5 text-sm">
+              <option value="joint">Joint Probability</option>
+              <option value="conditional">Conditional Row Prob</option>
+              <option value="counts">Counts</option>
+            </select>
+          </div>
+          <div>
+            <label for="mx-topn" class="block text-xs font-bold text-[#1b4332] mb-1">States</label>
+            <select id="mx-topn" class="px-2.5 py-1.5 text-sm">
+              <option value="12">Top 12</option>
+              <option value="20" selected>Top 20</option>
+              <option value="all">All</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="mx-refnorm-badge" class="text-xs px-2 py-1 bg-white border border-[#b9d4be] text-[#13221a]">Ref: Piece Norm</span>
+          <span id="mx-meta" class="text-xs text-[#3d5246]"></span>
+          <button id="btn-export-matrix-csv" type="button" class="btn-secondary px-3 py-1.5 text-xs">Export CSV</button>
+        </div>
+      </div>
+
+      <div id="mx-table-wrap" class="panel overflow-auto max-h-[70vh]">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING TOOLTIP (HEATMAP)                                            -->
+  <!-- ===================================================================== -->
+  <div id="hm-tooltip" class="hidden text-xs"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIRMATION MODAL (NO alert()/confirm())                             -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="hidden">
+    <div class="bg-white border border-[#1b4332] max-w-md w-full p-5 shadow-lg">
+      <h3 id="confirm-title" class="text-base font-bold text-[#1b4332] mb-2">Confirm</h3>
+      <p id="confirm-msg" class="text-sm text-[#13221a] mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirm-cancel" type="button" class="btn-secondary px-3 py-1.5 text-xs">Cancel</button>
+        <button id="confirm-ok" type="button" class="btn-primary px-3 py-1.5 text-xs font-bold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. SAFE DOM HELPERS (ZERO NULL ERRORS)
+    // =========================================================================
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function on(id, evt, fn) {
+      const el = $(id);
+      if (el) el.addEventListener(evt, fn);
+    }
+
+    function setText(id, txt) {
+      const el = $(id);
+      if (el) el.textContent = txt;
+    }
+
+    function setHtml(id, html) {
+      const el = $(id);
+      if (el) el.innerHTML = html;
+    }
+
+    function getVal(id, fallback = '') {
+      const el = $(id);
+      return el ? el.value : fallback;
+    }
+
+    function setVal(id, val) {
+      const el = $(id);
+      if (el) el.value = val;
+    }
+
+    function getChecked(id, fallback = false) {
+      const el = $(id);
+      return el ? Boolean(el.checked) : fallback;
+    }
+
+    // =========================================================================
+    // 1. CONSTANTS & EXACT 28-PART INSTRUMENTATION
+    // =========================================================================
+    const STORAGE_KEY = 'orch_studio_v5_vectors';
+    const PC_LABELS = ['C', 'C#/Db', 'D', 'D#/Eb', 'E', 'F', 'F#/Gb', 'G', 'G#/Ab', 'A', 'A#/Bb', 'B'];
+
+    const LAYER_LABELS = {
+      combined: 'Combined (All 6)',
+      horizontal: 'Horizontal Only (3)',
+      vertical: 'Vertical Only (3)',
+      hPitch: 'H. Pitch',
+      hTimbre: 'H. Timbre',
+      hPhys: 'H. Physicality',
+      vPitch: 'V. Pitch',
+      vTimbre: 'V. Timbre',
+      vGroup: 'V. Grouping'
+    };
+
+    const BBB_PARTS = [
+      'Soprano', 'Solo Cornet I', 'Solo Cornet II', 'Solo Cornet III', 'Solo Cornet IV',
+      'Repiano', '2nd Cornet I', '2nd Cornet II', '3rd Cornet I', '3rd Cornet II',
+      'Flugelhorn', 'Solo Horn', '1st Horn', '2nd Horn',
+      '1st Baritone', '2nd Baritone', '1st Trombone', '2nd Trombone', 'Bass Trombone',
+      'Euphonium I', 'Euphonium II', 'Eb Bass I', 'Eb Bass II', 'Bb Bass I', 'Bb Bass II',
+      'Timpani', 'Unpitched Perc.', 'Pitched Perc.'
+    ];
+
+    const TSA_PARTS = [
+      'Soprano', 'Solo Cornet I', 'Solo Cornet II', 'Solo Cornet III', 'Solo Cornet IV',
+      '1st Cornet I', '1st Cornet II', '2nd Cornet I', '2nd Cornet II',
+      'Flugelhorn', 'Solo Horn', '1st Horn', '2nd Horn',
+      '1st Baritone', '2nd Baritone', '1st Trombone I', '1st Trombone II', '2nd Trombone', 'Bass Trombone',
+      'Euphonium I', 'Euphonium II', 'Eb Bass I', 'Eb Bass II', 'Bb Bass I', 'Bb Bass II',
+      'Timpani', 'Unpitched Perc.', 'Pitched Perc.'
+    ];
+
+    function getPartsForCorpus(corpus) {
+      return corpus === 'TSA' ? TSA_PARTS : BBB_PARTS;
+    }
+
+    function getInstrumentFamily(partIdx, corpus) {
+      if (corpus === 'TSA') {
+        if (partIdx <= 9) return 0;
+        if (partIdx <= 12) return 1;
+        if (partIdx <= 14) return 2;
+        if (partIdx <= 18) return 3;
+        if (partIdx <= 20) return 4;
+        if (partIdx <= 24) return 5;
+        return 6;
+      } else {
+        if (partIdx <= 10) return 0;
+        if (partIdx <= 13) return 1;
+        if (partIdx <= 15) return 2;
+        if (partIdx <= 18) return 3;
+        if (partIdx <= 20) return 4;
+        if (partIdx <= 24) return 5;
+        return 6;
+      }
+    }
+
+    // =========================================================================
+    // 2. SAFE STORAGE & APPLICATION STATE
+    // =========================================================================
+    let state = {
+      pieces: [],
+      workspaceNotes: '',
+      editingId: null,
+      sidebarFilter: 'ALL',
+      sidebarSearch: '',
+      analyticsSort: { key: 'title', dir: 1 },
+      activeTab: 'entry',
+      previewSubTab: 'h'
+    };
+
+    function safeLoadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.pieces)) {
+            state.pieces = parsed.pieces;
+          }
+          if (parsed && typeof parsed.workspaceNotes === 'string') {
+            state.workspaceNotes = parsed.workspaceNotes;
+          }
+        }
+      } catch (e) {
+        // Sandboxed iframe or private browsing fallback
+      }
+    }
+
+    function safeSaveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          pieces: state.pieces,
+          workspaceNotes: state.workspaceNotes
+        }));
+      } catch (e) {
+        // Sandboxed iframe or private browsing fallback
+      }
+    }
+
+    // =========================================================================
+    // 3. UI UTILITIES (TOAST, MODAL, ESCAPE, DOWNLOAD)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        if (el) el.classList.add('hidden');
+      }, 3000);
+    }
+
+    let confirmCallback = null;
+    function openConfirm(title, msg, onConfirm) {
+      setText('confirm-title', title);
+      setText('confirm-msg', msg);
+      confirmCallback = onConfirm;
+      const modal = $('confirm-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeConfirm() {
+      const modal = $('confirm-modal');
+      if (modal) modal.classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') {
+      try {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        showToast('Download unavailable in this viewer.');
+      }
+    }
+
+    function csvCell(v) {
+      const s = v == null ? '' : String(v);
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    function clamp(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    }
+
+    // =========================================================================
+    // 4. VECTOR PARSING, MANHATTAN DISTANCE, BINNING & GROUPING REDUCTION
+    // =========================================================================
+    function splitPipeTokens(raw) {
+      if (!raw || !String(raw).trim()) return [];
+      const str = String(raw);
+      if (str.includes('||')) {
+        return str.split('||').map(t => t.trim());
+      }
+      return str.split(/[\r\n]+/).map(t => t.trim()).filter((_, i, arr) => !(i === arr.length - 1 && arr[i] === ''));
+    }
+
+    function parseNullableNumber(tok) {
+      if (tok == null) return null;
+      const s = String(tok).trim();
+      if (!s || /^(na|n\/a|null|-|none)$/i.test(s)) return null;
+      const n = Number(s);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function parsePitchVectorToken(rawTok, autoNormalize = true) {
+      const s = String(rawTok == null ? '' : rawTok).trim();
+      if (!s || s === '0' || s === '-' || /^(na|n\/a|null|none)$/i.test(s)) {
+        return { kind: 'zero', vec: new Array(12).fill(0), scalar: null, valid: true, rawSum: 0 };
+      }
+
+      if (/^[+-]?\d*\.?\d+(?:e[+-]?\d+)?$/i.test(s)) {
+        const sc = Number(s);
+        if (Number.isFinite(sc)) {
+          if (sc === 0) return { kind: 'zero', vec: new Array(12).fill(0), scalar: 0, valid: true, rawSum: 0 };
+          return { kind: 'scalar', vec: null, scalar: sc, valid: true, rawSum: sc };
+        }
+      }
+
+      const inner = s.replace(/^[\[\(\{]+/, '').replace(/[\]\)\}]+$/, '').trim();
+      const parts = inner.split(/[\s,]+/).filter(Boolean);
+      if (parts.length !== 12) {
+        return { kind: 'invalid', vec: null, scalar: null, valid: false, rawSum: 0 };
+      }
+
+      const nums = [];
+      let sum = 0;
+      for (let i = 0; i < 12; i++) {
+        const n = Number(parts[i]);
+        if (!Number.isFinite(n) || n < 0) {
+          return { kind: 'invalid', vec: null, scalar: null, valid: false, rawSum: 0 };
+        }
+        nums.push(n);
+        sum += n;
+      }
+
+      if (sum <= 1e-12) {
+        return { kind: 'zero', vec: new Array(12).fill(0), scalar: null, valid: true, rawSum: 0 };
+      }
+
+      let vec = nums;
+      if (autoNormalize && Math.abs(sum - 1) > 0.01) {
+        vec = nums.map(x => x / sum);
+      }
+
+      return { kind: 'vector', vec, scalar: null, valid: true, rawSum: sum };
+    }
+
+    function formatVectorShort(vec) {
+      if (!vec) return '—';
+      const isZero = vec.every(x => Math.abs(x) < 1e-9);
+      if (isZero) return '[0, 0, ..., 0]';
+      return `[${vec.slice(0, 4).map(x => x.toFixed(2)).join(', ')}, ...]`;
+    }
+
+    function formatVectorFull(vec) {
+      if (!vec) return '';
+      return '[' + vec.map(x => x.toFixed(2)).join(', ') + ']';
+    }
+
+    function manhattanDistance(v1, v2) {
+      if (!v1 || !v2 || v1.length !== 12 || v2.length !== 12) return 0;
+      let sum = 0;
+      for (let i = 0; i < 12; i++) {
+        sum += Math.abs((v1[i] || 0) - (v2[i] || 0));
+      }
+      return sum;
+    }
+
+    function averageVectors(vecList) {
+      const valid = vecList.filter(v => Array.isArray(v) && v.length === 12 && v.some(x => x > 1e-12));
+      if (valid.length === 0) return new Array(12).fill(1 / 12);
+      const out = new Array(12).fill(0);
+      for (let k = 0; k < valid.length; k++) {
+        for (let i = 0; i < 12; i++) out[i] += valid[k][i];
+      }
+      let sum = 0;
+      for (let i = 0; i < 12; i++) {
+        out[i] /= valid.length;
+        sum += out[i];
+      }
+      return sum > 1e-12 ? out.map(x => x / sum) : new Array(12).fill(1 / 12);
+    }
+
+    function topImpliedKeysText(vec) {
+      if (!vec || !vec.some(x => x > 1e-12)) return '—';
+      const indexed = vec.map((v, i) => ({ label: PC_LABELS[i], val: v }));
+      indexed.sort((a, b) => b.val - a.val);
+      return indexed.slice(0, 3).map(x => `${x.label} (${(x.val * 100).toFixed(1)}%)`).join(', ');
+    }
+
+    function binNumericValue(d, binWidth) {
+      const w = (Number.isFinite(binWidth) && binWidth > 0) ? binWidth : 0.05;
+      const safeD = Math.max(0, Number.isFinite(d) ? d : 0);
+      const lo = Math.floor(safeD / w + 1e-9) * w;
+      const hi = lo + w;
+      const dec = w < 0.01 ? 3 : 2;
+      return `[${lo.toFixed(dec)}-${hi.toFixed(dec)})`;
+    }
+
+    function reduceBinaryGrouping(token, corpus) {
+      const s = String(token == null ? '' : token).trim();
+      if (!s || /^(na|n\/a|null)$/i.test(s)) return null;
+      if (/^\d+(-\d+){9}$/.test(s)) return s;
+      const cleaned = s.replace(/\s+/g, '');
+      if (/^[01]{27,28}$/.test(cleaned)) {
+        const bits = (cleaned.length === 27 ? cleaned + '0' : cleaned).split('').map(c => (c === '1' ? 1 : 0));
+        const sumRange = (a, b) => {
+          let tot = 0;
+          for (let i = a; i <= b; i++) tot += bits[i];
+          return tot;
+        };
+        if (corpus === 'TSA') {
+          return [
+            bits[0],
+            sumRange(1, 4),
+            sumRange(5, 8),
+            bits[9],
+            sumRange(10, 12),
+            sumRange(13, 14),
+            Math.min(3, sumRange(15, 18)),
+            sumRange(19, 20),
+            sumRange(21, 24),
+            sumRange(25, 27)
+          ].join('-');
+        } else {
+          return [
+            bits[0],
+            sumRange(1, 4),
+            Math.min(4, sumRange(5, 9)),
+            bits[10],
+            sumRange(11, 13),
+            sumRange(14, 15),
+            sumRange(16, 18),
+            sumRange(19, 20),
+            sumRange(21, 24),
+            sumRange(25, 27)
+          ].join('-');
+        }
+      }
+      return s;
+    }
+
+    function parseRehearsalMarks(raw) {
+      if (!raw || !String(raw).trim()) return [];
+      const str = String(raw);
+      const marks = [];
+      const segments = str.includes('||') ? str.split('||') : str.split(',');
+      segments.forEach(seg => {
+        const idx = seg.indexOf(':');
+        if (idx > 0) {
+          const left = seg.slice(0, idx).trim();
+          const right = seg.slice(idx + 1).trim();
+          if (/^\d+$/.test(right) && left) {
+            marks.push({ label: left, measure: Math.max(1, parseInt(right, 10)) });
+          } else if (/^\d+$/.test(left) && right) {
+            marks.push({ label: right, measure: Math.max(1, parseInt(left, 10)) });
+          }
+        }
+      });
+      marks.sort((a, b) => a.measure - b.measure);
+      return marks;
+    }
+
+    function parsePiece(piece, overrideRefVec = null) {
+      const rawObj = (piece && piece.raw) ? piece.raw : {};
+      const binWidth = (Number.isFinite(Number(piece.binWidth)) && Number(piece.binWidth) > 0) ? Number(piece.binWidth) : 0.05;
+      const autoNorm = piece.autoNormalize !== false;
+
+      const hPitchRawToks = splitPipeTokens(rawObj.hPitch);
+      const hPitchParsed = new Array(28).fill(null);
+      let hPitchValidCount = 0;
+      let hPitchInvalidCount = 0;
+      for (let i = 0; i < 28 && i < hPitchRawToks.length; i++) {
+        const p = parsePitchVectorToken(hPitchRawToks[i], autoNorm);
+        hPitchParsed[i] = p;
+        if (p.valid) hPitchValidCount++;
+        else hPitchInvalidCount++;
+      }
+
+      const vPitchRawToks = splitPipeTokens(rawObj.vPitch);
+      let vPitchInvalidCount = 0;
+      const vPitchParsed = vPitchRawToks.map(t => {
+        const p = parsePitchVectorToken(t, autoNorm);
+        if (!p.valid) vPitchInvalidCount++;
+        return p;
+      });
+
+      let normSource = 'explicit';
+      let normVecObj = null;
+      if (piece.normPitchRaw && String(piece.normPitchRaw).trim()) {
+        const parsedNorm = parsePitchVectorToken(piece.normPitchRaw, autoNorm);
+        if (parsedNorm.kind === 'vector') {
+          normVecObj = parsedNorm;
+        } else {
+          normSource = 'invalid';
+        }
+      }
+
+      let pieceNormVec = null;
+      if (normVecObj && normVecObj.vec) {
+        pieceNormVec = normVecObj.vec;
+      } else {
+        const vVecs = vPitchParsed.filter(x => x.kind === 'vector').map(x => x.vec);
+        if (vVecs.length > 0) {
+          pieceNormVec = averageVectors(vVecs);
+          if (normSource !== 'invalid') normSource = 'auto-vpitch';
+        } else {
+          const hVecs = hPitchParsed.filter(x => x && x.kind === 'vector').map(x => x.vec);
+          pieceNormVec = averageVectors(hVecs);
+          if (normSource !== 'invalid') normSource = hVecs.length > 0 ? 'auto-hpitch' : 'uniform';
+        }
+      }
+
+      const activeRefVec = overrideRefVec || pieceNormVec;
+
+      const hPitchDist = new Array(28).fill(null);
+      for (let i = 0; i < 28; i++) {
+        const p = hPitchParsed[i];
+        if (!p || !p.valid) continue;
+        if (p.kind === 'zero') hPitchDist[i] = 0;
+        else if (p.kind === 'scalar') hPitchDist[i] = p.scalar;
+        else if (p.kind === 'vector') hPitchDist[i] = manhattanDistance(p.vec, activeRefVec);
+      }
+
+      const vPitch = vPitchParsed.map(p => {
+        if (!p || !p.valid) return { parsed: p, dist: null, state: null };
+        let dist = 0;
+        if (p.kind === 'zero') dist = 0;
+        else if (p.kind === 'scalar') dist = p.scalar;
+        else if (p.kind === 'vector') dist = manhattanDistance(p.vec, activeRefVec);
+        return { parsed: p, dist, state: binNumericValue(dist, binWidth) };
+      });
+
+      const parseHNum = raw => {
+        const toks = splitPipeTokens(raw);
+        const arr = new Array(28).fill(null);
+        for (let i = 0; i < 28 && i < toks.length; i++) {
+          arr[i] = parseNullableNumber(toks[i]);
+        }
+        return { values: arr, tokenCount: toks.length };
+      };
+      const hTimbreObj = parseHNum(rawObj.hTimbre);
+      const hPhysObj = parseHNum(rawObj.hPhys);
+
+      const vTimbre = splitPipeTokens(rawObj.vTimbre).map(tok => {
+        const n = parseNullableNumber(tok);
+        if (n !== null) return { raw: tok, num: n, state: binNumericValue(n, binWidth) };
+        const s = tok.trim();
+        return { raw: tok, num: null, state: s || null };
+      });
+
+      const vGroup = splitPipeTokens(rawObj.vGroup).map(tok => ({
+        raw: tok,
+        state: reduceBinaryGrouping(tok, piece.corpus)
+      }));
+
+      const M = Math.max(vPitch.length, vTimbre.length, vGroup.length);
+      const nonZeroCounts = [vPitch.length, vTimbre.length, vGroup.length].filter(c => c > 0);
+      const hasMismatch = nonZeroCounts.length > 1 && new Set(nonZeroCounts).size > 1;
+
+      return {
+        pieceNormVec,
+        activeRefVec,
+        normSource,
+        normRawSum: normVecObj ? normVecObj.rawSum : 1,
+        hPitchParsed,
+        hPitchDist,
+        hPitchValidCount,
+        hPitchInvalidCount,
+        hTimbre: hTimbreObj.values,
+        hPhys: hPhysObj.values,
+        hCounts: {
+          hPitch: hPitchRawToks.length,
+          hTimbre: hTimbreObj.tokenCount,
+          hPhys: hPhysObj.tokenCount
+        },
+        vPitch,
+        vPitchInvalidCount,
+        vTimbre,
+        vGroup,
+        M,
+        hasMismatch,
+        rehearsalMarks: parseRehearsalMarks(piece.rehearsalRaw)
+      };
+    }
+
+    // =========================================================================
+    // 5. STATISTICAL ENGINE (Z-SCORES, PERCENTILE, MARKOV MATRICES, LOOCV)
+    // =========================================================================
+    function calcMeanSD(arr) {
+      const valid = arr.filter(v => v !== null && Number.isFinite(v));
+      if (valid.length === 0) return { mean: 0, sd: 0, n: 0 };
+      let sum = 0;
+      for (let i = 0; i < valid.length; i++) sum += valid[i];
+      const mean = sum / valid.length;
+      let sq = 0;
+      for (let i = 0; i < valid.length; i++) {
+        const d = valid[i] - mean;
+        sq += d * d;
+      }
+      const sd = Math.sqrt(sq / valid.length);
+      return { mean, sd, n: valid.length };
+    }
+
+    function normalCDF(z) {
+      if (z === null || !Number.isFinite(z)) return null;
+      const sign = z < 0 ? -1 : 1;
+      const x = Math.abs(z) / Math.SQRT2;
+      const t = 1 / (1 + 0.3275911 * x);
+      const erf = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+      return 0.5 * (1 + sign * erf) * 100;
+    }
+
+    function getReferencePieces(targetCorpus, excludePieceId, useLoocv) {
+      const allInCorpus = state.pieces.filter(p => p.corpus === targetCorpus);
+      if (useLoocv && excludePieceId && allInCorpus.length > 1) {
+        const filtered = allInCorpus.filter(p => p.id !== excludePieceId);
+        if (filtered.length > 0) return filtered;
+      }
+      return allInCorpus;
+    }
+
+    function computeCorpusMeanNormVec(refPieces) {
+      const vecs = refPieces.map(p => parsePiece(p).pieceNormVec);
+      return averageVectors(vecs);
+    }
+
+    function buildTransitionMatrix(pieces, varKey, overrideRefVec = null) {
+      const counts = new Map();
+      const rowTotals = new Map();
+      const colTotals = new Map();
+      const stateSet = new Set();
+      let totalTransitions = 0;
+
+      pieces.forEach(p => {
+        const parsed = parsePiece(p, varKey === 'vPitch' ? overrideRefVec : null);
+        const seq = parsed[varKey];
+        for (let m = 0; m < seq.length - 1; m++) {
+          const a = seq[m] && seq[m].state;
+          const b = seq[m + 1] && seq[m + 1].state;
+          if (!a || !b) continue;
+          stateSet.add(a);
+          stateSet.add(b);
+          const key = a + '|||' + b;
+          counts.set(key, (counts.get(key) || 0) + 1);
+          rowTotals.set(a, (rowTotals.get(a) || 0) + 1);
+          colTotals.set(b, (colTotals.get(b) || 0) + 1);
+          totalTransitions++;
+        }
+      });
+
+      const states = Array.from(stateSet).sort();
+      const getCount = (a, b) => counts.get(a + '|||' + b) || 0;
+      const getJointProb = (a, b) => (totalTransitions > 0 ? getCount(a, b) / totalTransitions : 0);
+      const getCondProb = (a, b) => {
+        const rt = rowTotals.get(a) || 0;
+        return rt > 0 ? getCount(a, b) / rt : 0;
+      };
+
+      const probDist = [];
+      counts.forEach(c => {
+        const pr = totalTransitions > 0 ? c / totalTransitions : 0;
+        for (let k = 0; k < c; k++) probDist.push(pr);
+      });
+      const probStats = calcMeanSD(probDist);
+
+      return { states, counts, rowTotals, colTotals, totalTransitions, getCount, getJointProb, getCondProb, probStats };
+    }
+
+    function evaluatePieceAgainstCorpus(piece, targetCorpus, useLoocv = true, pitchRefMode = 'piece') {
+      const refPieces = getReferencePieces(targetCorpus, piece.id, useLoocv);
+      const corpusMeanVec = computeCorpusMeanNormVec(refPieces);
+      const activeOverride = pitchRefMode === 'corpus' ? corpusMeanVec : null;
+
+      const parsed = parsePiece(piece, activeOverride);
+      const hAll = { hPitch: [], hTimbre: [], hPhys: [] };
+
+      refPieces.forEach(rp => {
+        const rParsed = parsePiece(rp, activeOverride);
+        for (let i = 0; i < 28; i++) {
+          if (rParsed.hPitchDist[i] !== null) hAll.hPitch.push(rParsed.hPitchDist[i]);
+          if (rParsed.hTimbre[i] !== null) hAll.hTimbre.push(rParsed.hTimbre[i]);
+          if (rParsed.hPhys[i] !== null) hAll.hPhys.push(rParsed.hPhys[i]);
+        }
+      });
+
+      const hStats = {
+        hPitch: calcMeanSD(hAll.hPitch),
+        hTimbre: calcMeanSD(hAll.hTimbre),
+        hPhys: calcMeanSD(hAll.hPhys)
+      };
+
+      const vMatrices = {
+        vPitch: buildTransitionMatrix(refPieces, 'vPitch', activeOverride),
+        vTimbre: buildTransitionMatrix(refPieces, 'vTimbre', null),
+        vGroup: buildTransitionMatrix(refPieces, 'vGroup', null)
+      };
+
+      const hZ = { hPitch: new Array(28).fill(null), hTimbre: new Array(28).fill(null), hPhys: new Array(28).fill(null) };
+      const calcHFitZ = (val, st) => {
+        if (val === null || !Number.isFinite(val)) return null;
+        if (!Number.isFinite(st.sd) || st.sd < 1e-9) return 0;
+        return (st.mean - val) / st.sd;
+      };
+
+      for (let i = 0; i < 28; i++) {
+        hZ.hPitch[i] = calcHFitZ(parsed.hPitchDist[i], hStats.hPitch);
+        hZ.hTimbre[i] = calcHFitZ(parsed.hTimbre[i], hStats.hTimbre);
+        hZ.hPhys[i] = calcHFitZ(parsed.hPhys[i], hStats.hPhys);
+      }
+
+      const M = parsed.M;
+      const vProb = { vPitch: new Array(M).fill(null), vTimbre: new Array(M).fill(null), vGroup: new Array(M).fill(null) };
+      const vZ = { vPitch: new Array(M).fill(null), vTimbre: new Array(M).fill(null), vGroup: new Array(M).fill(null) };
+
+      ['vPitch', 'vTimbre', 'vGroup'].forEach(k => {
+        const seq = parsed[k];
+        const mx = vMatrices[k];
+        if (seq.length === 0) return;
+
+        for (let m = 0; m < seq.length; m++) {
+          let pr = 0;
+          if (seq.length === 1) {
+            pr = 0;
+          } else if (m === 0) {
+            const a = seq[0] && seq[0].state;
+            const b = seq[1] && seq[1].state;
+            pr = (a && b) ? mx.getJointProb(a, b) : 0;
+          } else {
+            const a = seq[m - 1] && seq[m - 1].state;
+            const b = seq[m] && seq[m].state;
+            pr = (a && b) ? mx.getJointProb(a, b) : 0;
+          }
+          vProb[k][m] = pr;
+          vZ[k][m] = (mx.probStats.sd < 1e-9) ? 0 : (pr - mx.probStats.mean) / mx.probStats.sd;
+        }
+      });
+
+      const meanValid = arr => {
+        const v = arr.filter(x => x !== null && Number.isFinite(x));
+        return v.length > 0 ? v.reduce((s, x) => s + x, 0) / v.length : 0;
+      };
+
+      const summary = {
+        hPitch: meanValid(hZ.hPitch),
+        hTimbre: meanValid(hZ.hTimbre),
+        hPhys: meanValid(hZ.hPhys),
+        vPitch: meanValid(vZ.vPitch),
+        vTimbre: meanValid(vZ.vTimbre),
+        vGroup: meanValid(vZ.vGroup),
+        vPitchProb: meanValid(vProb.vPitch),
+        vTimbreProb: meanValid(vProb.vTimbre),
+        vGroupProb: meanValid(vProb.vGroup)
+      };
+      summary.horizontalZ = meanValid([summary.hPitch, summary.hTimbre, summary.hPhys]);
+      summary.verticalZ = meanValid([summary.vPitch, summary.vTimbre, summary.vGroup]);
+      summary.overallZ = meanValid([summary.hPitch, summary.hTimbre, summary.hPhys, summary.vPitch, summary.vTimbre, summary.vGroup]);
+
+      return { parsed, hZ, vProb, vZ, summary };
+    }
+
+    function getSummaryFitForLayer(summary, layer) {
+      if (layer === 'combined') return summary.overallZ;
+      if (layer === 'horizontal') return summary.horizontalZ;
+      if (layer === 'vertical') return summary.verticalZ;
+      if (layer === 'hPitch') return summary.hPitch;
+      if (layer === 'hTimbre') return summary.hTimbre;
+      if (layer === 'hPhys') return summary.hPhys;
+      if (layer === 'vPitch') return summary.vPitch;
+      if (layer === 'vTimbre') return summary.vTimbre;
+      if (layer === 'vGroup') return summary.vGroup;
+      return summary.overallZ;
+    }
+
+    function buildLayerGrid(evalObj, layer, valMode = 'z') {
+      const M = Math.max(1, evalObj.parsed.M);
+      const grid = Array.from({ length: 28 }, () => new Array(M).fill(null));
+      for (let r = 0; r < 28; r++) {
+        for (let c = 0; c < M; c++) {
+          let zVal = null;
+          let rawVal = null;
+          if (layer === 'combined') {
+            const vals = [
+              evalObj.hZ.hPitch[r], evalObj.hZ.hTimbre[r], evalObj.hZ.hPhys[r],
+              evalObj.vZ.vPitch[c], evalObj.vZ.vTimbre[c], evalObj.vZ.vGroup[c]
+            ].filter(v => v !== null && Number.isFinite(v));
+            zVal = vals.length > 0 ? vals.reduce((s, x) => s + x, 0) / vals.length : null;
+            rawVal = zVal;
+          } else if (layer === 'horizontal') {
+            const vals = [
+              evalObj.hZ.hPitch[r], evalObj.hZ.hTimbre[r], evalObj.hZ.hPhys[r]
+            ].filter(v => v !== null && Number.isFinite(v));
+            zVal = vals.length > 0 ? vals.reduce((s, x) => s + x, 0) / vals.length : null;
+            rawVal = zVal;
+          } else if (layer === 'vertical') {
+            const vals = [
+              evalObj.vZ.vPitch[c], evalObj.vZ.vTimbre[c], evalObj.vZ.vGroup[c]
+            ].filter(v => v !== null && Number.isFinite(v));
+            zVal = vals.length > 0 ? vals.reduce((s, x) => s + x, 0) / vals.length : null;
+            rawVal = zVal;
+          } else if (layer === 'hPitch') {
+            zVal = evalObj.hZ.hPitch[r];
+            rawVal = evalObj.parsed.hPitchDist[r];
+          } else if (layer === 'hTimbre') {
+            zVal = evalObj.hZ.hTimbre[r];
+            rawVal = evalObj.parsed.hTimbre[r];
+          } else if (layer === 'hPhys') {
+            zVal = evalObj.hZ.hPhys[r];
+            rawVal = evalObj.parsed.hPhys[r];
+          } else if (layer === 'vPitch') {
+            zVal = evalObj.vZ.vPitch[c];
+            rawVal = evalObj.parsed.vPitch[c] ? evalObj.parsed.vPitch[c].dist : null;
+          } else if (layer === 'vTimbre') {
+            zVal = evalObj.vZ.vTimbre[c];
+            rawVal = evalObj.parsed.vTimbre[c] ? evalObj.parsed.vTimbre[c].num : null;
+          } else if (layer === 'vGroup') {
+            zVal = evalObj.vZ.vGroup[c];
+            rawVal = evalObj.vProb.vGroup[c];
+          }
+
+          if (valMode === 'pct') grid[r][c] = normalCDF(zVal);
+          else if (valMode === 'raw') grid[r][c] = rawVal;
+          else grid[r][c] = zVal;
+        }
+      }
+      return grid;
+    }
+
+    function smoothGrid(grid, mode, corpus) {
+      if (mode === 'none') return grid;
+      const R = grid.length;
+      const C = grid[0].length;
+      const out = Array.from({ length: R }, () => new Array(C).fill(null));
+      const familyBound = mode === 'family';
+
+      for (let r = 0; r < R; r++) {
+        const famR = familyBound ? getInstrumentFamily(r, corpus) : -1;
+        for (let c = 0; c < C; c++) {
+          let sum = 0, count = 0;
+          const r0 = Math.max(0, r - 2), r1 = Math.min(R - 1, r + 2);
+          const c0 = Math.max(0, c - 2), c1 = Math.min(C - 1, c + 2);
+          for (let rr = r0; rr <= r1; rr++) {
+            if (familyBound && getInstrumentFamily(rr, corpus) !== famR) continue;
+            for (let cc = c0; cc <= c1; cc++) {
+              const v = grid[rr][cc];
+              if (v !== null && Number.isFinite(v)) {
+                sum += v;
+                count++;
+              }
+            }
+          }
+          out[r][c] = count > 0 ? sum / count : null;
+        }
+      }
+      return out;
+    }
+
+    // =========================================================================
+    // 6. RANDOMIZED 8-PIECE VECTOR DEMO CORPUS GENERATOR
+    // =========================================================================
+    function rand(min, max) { return min + Math.random() * (max - min); }
+    function randInt(min, max) { return Math.floor(rand(min, max + 1)); }
+
+    function makePitchVector(tonicPc, chromaticism = 0.25) {
+      const weights = new Array(12).fill(0);
+      const majorOffsets = [0, 2, 4, 5, 7, 9, 11];
+      for (let i = 0; i < 12; i++) {
+        const rel = (i - tonicPc + 12) % 12;
+        if (rel === 0) weights[i] = rand(0.20, 0.28);
+        else if (rel === 5 || rel === 7) weights[i] = rand(0.14, 0.20);
+        else if (majorOffsets.includes(rel)) weights[i] = rand(0.05, 0.11);
+        else weights[i] = rand(0.005, 0.03) + chromaticism * rand(0.02, 0.09);
+      }
+      const sum = weights.reduce((s, x) => s + x, 0);
+      return weights.map(x => x / sum);
+    }
+
+    function perturbVector(baseVec, amount) {
+      const out = baseVec.map(v => Math.max(0.001, v + rand(-amount, amount)));
+      const sum = out.reduce((s, x) => s + x, 0);
+      return out.map(x => x / sum);
+    }
+
+    function buildRehearsalRaw(labels, M) {
+      const marks = [];
+      for (let i = 0; i < labels.length; i++) {
+        let m = i === 0 ? 1 : Math.round((i / labels.length) * M) + randInt(-1, 1);
+        m = clamp(m, 1, Math.max(1, M - 2));
+        if (marks.length === 0 || m > marks[marks.length - 1].m) {
+          marks.push({ label: labels[i], m });
+        }
+      }
+      return marks.map(x => `${x.label}:${x.m}`).join(', ');
+    }
+
+    function generateFakePiece(spec) {
+      const { id, title, composer, corpus, style, minM, maxM, labels } = spec;
+      const M = randInt(minM, maxM);
+
+      const tonicPool = corpus === 'BBB' ? [3, 10, 0, 7] : [5, 10, 8, 3];
+      const tonic = tonicPool[randInt(0, tonicPool.length - 1)];
+      const baseChroma = corpus === 'BBB'
+        ? (style === 'machinery' ? 0.55 : style === 'elegy' ? 0.30 : 0.42)
+        : (style === 'rhapsody' ? 0.38 : style === 'march' ? 0.20 : 0.14);
+
+      const normVec = makePitchVector(tonic, baseChroma);
+
+      const hPitchVecs = [];
+      for (let i = 0; i < 28; i++) {
+        if (i === 26) {
+          hPitchVecs.push('[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]');
+          continue;
+        }
+        const isLead = (i === 1 || i === 10 || i === 14 || i === 19 || i === 20);
+        const isBass = (i >= 21 && i <= 24);
+        const pert = isLead ? rand(0.05, 0.14) : (isBass ? rand(0.01, 0.04) : rand(0.02, 0.08));
+        const v = perturbVector(normVec, pert * (corpus === 'BBB' ? 1.25 : 0.85));
+        hPitchVecs.push(formatVectorFull(v));
+      }
+
+      const hTimbre = [];
+      for (let i = 0; i < 28; i++) {
+        const isCornet = i <= 9;
+        const isTrom = i >= 15 && i <= 18;
+        let v = 0;
+        if (corpus === 'BBB') {
+          if (style === 'machinery') v = i < 25 ? rand(0.10, 0.32) : 0;
+          else v = (isCornet || isTrom) ? rand(0.05, 0.18) : 0;
+        } else {
+          if (style === 'rhapsody') v = (isCornet || isTrom) ? rand(0.03, 0.11) : 0;
+          else v = (isCornet && Math.random() > 0.6) ? rand(0.01, 0.04) : 0;
+        }
+        hTimbre.push(v === 0 ? '0' : v.toFixed(4));
+      }
+
+      const hPhys = [];
+      for (let i = 0; i < 28; i++) {
+        if (i >= 25) { hPhys.push(''); continue; }
+        const isLead = (i === 1 || i === 2 || i === 14 || i === 19 || i === 20);
+        let v = corpus === 'BBB'
+          ? (isLead ? rand(6.4, 9.5) : rand(4.0, 6.8))
+          : (isLead ? rand(3.5, 6.2) : rand(2.2, 4.4));
+        hPhys.push(v.toFixed(3));
+      }
+
+      const bbbGroupings = [
+        '1111111111111111111111111111',
+        '1111111111111111111111111000',
+        '1111111111000000000000000000',
+        '0000000000111111000110000000',
+        '0000000000000000111111111100'
+      ];
+      const tsaGroupings = [
+        '0111100000000001110000000000',
+        '0111100000111110000111111000',
+        '0000000001111110000111111000',
+        '0111111111111110000111111000',
+        '1111111111111111111111111110'
+      ];
+      const pool = corpus === 'BBB' ? bbbGroupings : tsaGroupings;
+      const otherPool = corpus === 'BBB' ? tsaGroupings : bbbGroupings;
+
+      const vPitch = [];
+      const vTimbre = [];
+      const vGroup = [];
+      let gIdx = 0;
+
+      for (let m = 0; m < M; m++) {
+        const frac = m / M;
+        const isContrast = (frac > 0.34 && frac < 0.56) || (frac > 0.74 && frac < 0.88);
+        const modTonic = isContrast ? (tonic + (corpus === 'BBB' ? 6 : 7)) % 12 : tonic;
+        const mVec = isContrast
+          ? perturbVector(makePitchVector(modTonic, baseChroma + 0.25), 0.06)
+          : perturbVector(normVec, corpus === 'BBB' ? 0.05 : 0.03);
+
+        vPitch.push(formatVectorFull(mVec));
+
+        const vt = isContrast
+          ? (corpus === 'BBB' ? rand(0.10, 0.28) : rand(0.04, 0.14))
+          : (corpus === 'BBB' && Math.random() > 0.7 ? rand(0.02, 0.08) : 0);
+        vTimbre.push(vt === 0 ? '0' : vt.toFixed(3));
+
+        if (Math.random() > 0.65) gIdx = (gIdx + 1) % pool.length;
+        vGroup.push(isContrast && Math.random() > 0.5 ? otherPool[gIdx % otherPool.length] : pool[gIdx]);
+      }
+
+      return {
+        id: id || ('piece_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+        title,
+        composer,
+        corpus,
+        binWidth: 0.05,
+        autoNormalize: true,
+        rehearsalRaw: buildRehearsalRaw(labels, M),
+        normPitchRaw: formatVectorFull(normVec),
+        notes: '',
+        raw: {
+          hPitch: hPitchVecs.join(' || '),
+          hTimbre: hTimbre.join(' || '),
+          hPhys: hPhys.join(' || '),
+          vPitch: vPitch.join(' || '),
+          vTimbre: vTimbre.join(' || '),
+          vGroup: vGroup.join(' || ')
+        }
+      };
+    }
+
+    function loadRandomDemoCorpus(silent = false) {
+      const specs = [
+        { id: 'demo_bbb_1', title: 'Ironworks Fanfare & Toccata', composer: 'A. Sterling', corpus: 'BBB', style: 'fanfare', minM: 44, maxM: 58, labels: ['Beginning', 'A', 'B', 'C', 'D', 'E'] },
+        { id: 'demo_bbb_2', title: 'Elegy for the Northern Moor', composer: 'E. Ashworth', corpus: 'BBB', style: 'elegy', minM: 36, maxM: 48, labels: ['Beginning', 'A', 'B', 'C', 'D'] },
+        { id: 'demo_bbb_3', title: 'Machinery of Brass', composer: 'V. Halstead', corpus: 'BBB', style: 'machinery', minM: 50, maxM: 64, labels: ['Beginning', 'A', 'B', 'C', 'D', 'E', 'F'] },
+        { id: 'demo_bbb_4', title: 'Processional of the Guilds', composer: 'H. Whitaker', corpus: 'BBB', style: 'processional', minM: 40, maxM: 54, labels: ['Beginning', 'A', 'B', 'C', 'D', 'E'] },
+        { id: 'demo_tsa_1', title: "Meditation on 'Be Still'", composer: 'C. Aldridge', corpus: 'TSA', style: 'meditation', minM: 32, maxM: 44, labels: ['Beginning', 'A', 'B', 'C', 'D'] },
+        { id: 'demo_tsa_2', title: 'March: The Vanguard Banner', composer: 'R. Thornton', corpus: 'TSA', style: 'march', minM: 46, maxM: 58, labels: ['Intro', 'A', 'B', 'Trio', 'Finale'] },
+        { id: 'demo_tsa_3', title: 'Rhapsody on an Eastern Tune', composer: 'M. Penrose', corpus: 'TSA', style: 'rhapsody', minM: 48, maxM: 62, labels: ['Beginning', 'A', 'B', 'C', 'D', 'E'] },
+        { id: 'demo_tsa_4', title: 'Nocturne & Chorale Finale', composer: 'D. Pemberton', corpus: 'TSA', style: 'chorale', minM: 34, maxM: 46, labels: ['Beginning', 'A', 'B', 'C', 'D'] }
+      ];
+
+      state.pieces = specs.map(generateFakePiece);
+      safeSaveState();
+      loadPieceIntoForm(state.pieces[0].id);
+      refreshAllUI();
+      if (!silent) showToast('Loaded 8 demo pieces.');
+    }
+
+    function appendOneRandomPiece() {
+      const titles = [
+        'Variations on a Pennine Air', 'Foundry Scherzo', 'Hymn of the Quiet Valley',
+        'Overture: Iron & Gold', 'Lament & Triumph', 'Divertimento in Brass',
+        'Chorale Prelude: Evening Star', 'Sinfonietta Brevis', 'March: The Redoubt'
+      ];
+      const composers = ['F. Bramwell', 'G. Marsden', 'L. Sutcliffe', 'P. Hargreaves', 'N. Radcliffe', 'S. Beaumont'];
+      const corpus = Math.random() < 0.5 ? 'BBB' : 'TSA';
+      const styles = corpus === 'BBB' ? ['fanfare', 'elegy', 'machinery', 'processional'] : ['meditation', 'march', 'rhapsody', 'chorale'];
+      const piece = generateFakePiece({
+        title: `${titles[randInt(0, titles.length - 1)]} #${randInt(1, 99)}`,
+        composer: composers[randInt(0, composers.length - 1)],
+        corpus,
+        style: styles[randInt(0, styles.length - 1)],
+        minM: 34,
+        maxM: 60,
+        labels: ['Beginning', 'A', 'B', 'C', 'D', 'E']
+      });
+      state.pieces.push(piece);
+      safeSaveState();
+      loadPieceIntoForm(piece.id);
+      refreshAllUI();
+      showToast(`Added "${piece.title}".`);
+    }
+
+    // =========================================================================
+    // 7. TAB 1: DATA ENTRY & PIECES UI
+    // =========================================================================
+    function updateHeaderBadges() {
+      const bbbCount = state.pieces.filter(p => p.corpus === 'BBB').length;
+      const tsaCount = state.pieces.filter(p => p.corpus === 'TSA').length;
+      setText('hdr-bbb-badge', `BBB: ${bbbCount}`);
+      setText('hdr-tsa-badge', `TSA: ${tsaCount}`);
+    }
+
+    function renderSidebar() {
+      const container = $('pieces-sidebar-list');
+      if (!container) return;
+      const q = state.sidebarSearch.toLowerCase();
+      const filtered = state.pieces.filter(p => {
+        if (state.sidebarFilter !== 'ALL' && p.corpus !== state.sidebarFilter) return false;
+        if (q && !(p.title.toLowerCase().includes(q) || (p.composer || '').toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-xs text-[#3d5246] italic py-6 text-center border border-dashed border-[#b9d4be]">No pieces.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const parsed = parsePiece(p);
+        const isEditing = p.id === state.editingId;
+        const corpusCls = p.corpus === 'BBB' ? 'bg-[#1b4332] text-white' : 'bg-[#d4e8d8] text-[#143628]';
+        return `
+          <div class="p-2.5 border transition-colors ${isEditing ? 'border-[#1b4332] bg-[#e4f1e7]' : 'border-[#d4e8d8] bg-white hover:bg-[#f2f8f3]'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="text-sm font-bold text-[#13221a] leading-snug truncate" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</div>
+              <span class="shrink-0 text-[11px] font-bold px-1.5 py-0.5 ${corpusCls}">${p.corpus}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-[#3d5246] mt-0.5">
+              <span class="truncate">${escapeHtml(p.composer || 'Unknown')}</span>
+              <span class="shrink-0">${parsed.M} mm</span>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 pt-2 border-t border-[#d4e8d8]">
+              <button type="button" data-act="edit" data-id="${p.id}" class="sb-act-btn btn-secondary px-2 py-1 text-xs">Edit</button>
+              <button type="button" data-act="heatmap" data-id="${p.id}" class="sb-act-btn btn-secondary px-2 py-1 text-xs">Heatmap</button>
+              <button type="button" data-act="delete" data-id="${p.id}" class="sb-act-btn btn-danger ml-auto px-2 py-1 text-xs">Delete</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      container.querySelectorAll('.sb-act-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const act = btn.dataset.act;
+          if (act === 'edit') {
+            loadPieceIntoForm(id);
+          } else if (act === 'heatmap') {
+            populateHeatmapSelect(id);
+            switchTab('heatmap');
+          } else if (act === 'delete') {
+            const target = state.pieces.find(x => x.id === id);
+            if (!target) return;
+            openConfirm('Delete Piece', `Remove "${target.title}" from ${target.corpus}?`, () => {
+              state.pieces = state.pieces.filter(x => x.id !== id);
+              safeSaveState();
+              if (state.editingId === id) clearFormForNew();
+              refreshAllUI();
+              showToast(`Deleted "${target.title}".`);
+            });
+          }
+        });
+      });
+    }
+
+    function getFormPieceSnapshot() {
+      return {
+        id: state.editingId || 'draft',
+        title: getVal('f-title').trim(),
+        composer: getVal('f-composer').trim(),
+        corpus: getVal('f-corpus', 'BBB'),
+        binWidth: parseFloat(getVal('f-binwidth', '0.05')) || 0.05,
+        autoNormalize: getChecked('f-autonorm', true),
+        rehearsalRaw: getVal('f-rehearsal').trim(),
+        normPitchRaw: getVal('f-normvec').trim(),
+        notes: getVal('f-notes'),
+        raw: {
+          hPitch: getVal('f-hpitch'),
+          hTimbre: getVal('f-htimbre'),
+          hPhys: getVal('f-hphys'),
+          vPitch: getVal('f-vpitch'),
+          vTimbre: getVal('f-vtimbre'),
+          vGroup: getVal('f-vgroup')
+        }
+      };
+    }
+
+    function updateFormLiveStatus() {
+      const snap = getFormPieceSnapshot();
+      const parsed = parsePiece(snap);
+
+      const normBadge = $('badge-normvec');
+      if (normBadge) {
+        if (parsed.normSource === 'explicit') {
+          normBadge.textContent = `Valid (sum=${parsed.normRawSum.toFixed(2)})`;
+          normBadge.className = 'text-xs px-1.5 py-0.5 border border-[#234e38] bg-[#e4f1e7] text-[#143628]';
+        } else if (parsed.normSource === 'invalid') {
+          normBadge.textContent = 'Invalid';
+          normBadge.className = 'text-xs px-1.5 py-0.5 border border-[#d6a5a5] bg-[#fdf2f2] text-[#991b1b]';
+        } else {
+          normBadge.textContent = `Auto (${parsed.normSource})`;
+          normBadge.className = 'text-xs px-1.5 py-0.5 border border-[#b9d4be] bg-white text-[#13221a]';
+        }
+      }
+      setText('normvec-keys-summary', `Top pitch classes: ${topImpliedKeysText(parsed.pieceNormVec)}`);
+
+      const hpBadge = $('badge-hpitch');
+      if (hpBadge) {
+        hpBadge.textContent = `${parsed.hPitchValidCount}/28` + (parsed.hPitchInvalidCount > 0 ? ` (${parsed.hPitchInvalidCount} err)` : '');
+        hpBadge.className = parsed.hPitchInvalidCount > 0
+          ? 'text-xs px-1.5 py-0.5 border border-[#d6a5a5] bg-[#fdf2f2] text-[#991b1b]'
+          : 'text-xs px-1.5 py-0.5 border border-[#b9d4be] bg-white';
+      }
+
+      setText('badge-htimbre', `${parsed.hCounts.hTimbre}/28`);
+      setText('badge-hphys', `${parsed.hCounts.hPhys}/28`);
+
+      const vpBadge = $('badge-vpitch');
+      if (vpBadge) {
+        vpBadge.textContent = `${parsed.vPitch.length}` + (parsed.vPitchInvalidCount > 0 ? ` (${parsed.vPitchInvalidCount} err)` : '');
+        vpBadge.className = parsed.vPitchInvalidCount > 0
+          ? 'text-xs px-1.5 py-0.5 border border-[#d6a5a5] bg-[#fdf2f2] text-[#991b1b]'
+          : 'text-xs px-1.5 py-0.5 border border-[#b9d4be] bg-white';
+      }
+
+      const validDists = parsed.vPitch.map(x => x.dist).filter(d => d !== null && Number.isFinite(d));
+      const uniqueBins = new Set(parsed.vPitch.map(x => x.state).filter(Boolean));
+      setText('summary-vpitch', validDists.length > 0
+        ? `Dist ${Math.min(...validDists).toFixed(2)}–${Math.max(...validDists).toFixed(2)} · ${uniqueBins.size} bins`
+        : '');
+
+      setText('badge-vtimbre', `${parsed.vTimbre.length}`);
+      setText('badge-vgroup', `${parsed.vGroup.length}`);
+
+      const warnEl = $('mismatch-warning');
+      if (warnEl) {
+        if (parsed.hasMismatch) {
+          warnEl.textContent = `Mismatch: VP=${parsed.vPitch.length}, VT=${parsed.vTimbre.length}, VG=${parsed.vGroup.length}`;
+          warnEl.classList.remove('hidden');
+        } else {
+          warnEl.classList.add('hidden');
+        }
+      }
+
+      // Preview: Horizontal
+      const parts = getPartsForCorpus(snap.corpus);
+      let hHtml = `<table class="w-full text-left border-collapse text-xs">
+        <thead class="bg-[#e4f1e7] sticky top-0 border-b border-[#b9d4be] text-[#1b4332]">
+          <tr>
+            <th class="py-1.5 px-2.5">Part (${snap.corpus})</th>
+            <th class="py-1.5 px-2.5">H. Pitch Vector</th>
+            <th class="py-1.5 px-2.5 text-right">Dist</th>
+            <th class="py-1.5 px-2.5 text-right">H. Timbre</th>
+            <th class="py-1.5 px-2.5 text-right">H. Phys</th>
+          </tr>
+        </thead><tbody class="divide-y divide-[#e4f1e7]">`;
+      for (let i = 0; i < 28; i++) {
+        const hp = parsed.hPitchParsed[i];
+        const vecTxt = !hp ? '—' : (!hp.valid ? 'INVALID' : (hp.kind === 'scalar' ? `scalar(${hp.scalar})` : formatVectorShort(hp.vec)));
+        const distTxt = parsed.hPitchDist[i] === null ? '—' : parsed.hPitchDist[i].toFixed(4);
+        hHtml += `<tr>
+          <td class="py-1 px-2.5">${escapeHtml(parts[i])}</td>
+          <td class="py-1 px-2.5 ${hp && !hp.valid ? 'text-[#991b1b] font-bold' : 'text-[#3d5246]'}">${escapeHtml(vecTxt)}</td>
+          <td class="py-1 px-2.5 text-right font-bold">${distTxt}</td>
+          <td class="py-1 px-2.5 text-right">${parsed.hTimbre[i] === null ? '—' : parsed.hTimbre[i]}</td>
+          <td class="py-1 px-2.5 text-right">${parsed.hPhys[i] === null ? '—' : parsed.hPhys[i]}</td>
+        </tr>`;
+      }
+      hHtml += `</tbody></table>`;
+      setHtml('preview-h-panel', hHtml);
+
+      // Preview: Vertical
+      const previewM = Math.min(parsed.M, 80);
+      let vHtml = `<table class="w-full text-left border-collapse text-xs">
+        <thead class="bg-[#e4f1e7] sticky top-0 border-b border-[#b9d4be] text-[#1b4332]">
+          <tr>
+            <th class="py-1.5 px-2">m.</th>
+            <th class="py-1.5 px-2">Reh.</th>
+            <th class="py-1.5 px-2">V. Pitch Vector</th>
+            <th class="py-1.5 px-2 text-right">Dist</th>
+            <th class="py-1.5 px-2">Pitch Bin</th>
+            <th class="py-1.5 px-2">V. Timbre</th>
+            <th class="py-1.5 px-2">V. Grouping</th>
+          </tr>
+        </thead><tbody class="divide-y divide-[#e4f1e7]">`;
+      for (let m = 0; m < previewM; m++) {
+        const vp = parsed.vPitch[m];
+        const vt = parsed.vTimbre[m];
+        const vg = parsed.vGroup[m];
+        const reh = getRehearsalSectionForMeasure(parsed.rehearsalMarks, m + 1);
+        const vpVecTxt = !vp ? '—' : (!vp.parsed.valid ? 'INVALID' : (vp.parsed.kind === 'scalar' ? `scalar(${vp.parsed.scalar})` : formatVectorShort(vp.parsed.vec)));
+        vHtml += `<tr>
+          <td class="py-1 px-2 text-[#3d5246]">${m + 1}</td>
+          <td class="py-1 px-2">${escapeHtml(reh)}</td>
+          <td class="py-1 px-2 text-[#3d5246]">${escapeHtml(vpVecTxt)}</td>
+          <td class="py-1 px-2 text-right font-bold">${vp && vp.dist !== null ? vp.dist.toFixed(3) : '—'}</td>
+          <td class="py-1 px-2 text-[#1b4332] font-bold">${escapeHtml(vp && vp.state ? vp.state : '—')}</td>
+          <td class="py-1 px-2">${vt ? `${vt.num !== null ? vt.num : vt.raw} → ${escapeHtml(vt.state || '—')}` : '—'}</td>
+          <td class="py-1 px-2">${escapeHtml(vg && vg.state ? vg.state : '—')}</td>
+        </tr>`;
+      }
+      vHtml += `</tbody></table>`;
+      setHtml('preview-v-panel', vHtml);
+    }
+
+    function loadPieceIntoForm(id) {
+      const p = state.pieces.find(x => x.id === id);
+      if (!p) return;
+      state.editingId = p.id;
+      setText('editor-heading', `Editing: ${p.title}`);
+      setVal('f-title', p.title || '');
+      setVal('f-composer', p.composer || '');
+      setVal('f-corpus', p.corpus || 'BBB');
+      setVal('f-binwidth', p.binWidth || 0.05);
+      const autoNormEl = $('f-autonorm');
+      if (autoNormEl) autoNormEl.checked = p.autoNormalize !== false;
+      setVal('f-rehearsal', p.rehearsalRaw || '');
+      setVal('f-normvec', p.normPitchRaw || '');
+      setVal('f-notes', p.notes || '');
+      const raw = p.raw || {};
+      setVal('f-hpitch', raw.hPitch || '');
+      setVal('f-htimbre', raw.hTimbre || '');
+      setVal('f-hphys', raw.hPhys || '');
+      setVal('f-vpitch', raw.vPitch || '');
+      setVal('f-vtimbre', raw.vTimbre || '');
+      setVal('f-vgroup', raw.vGroup || '');
+      renderSidebar();
+      updateFormLiveStatus();
+    }
+
+    function clearFormForNew() {
+      state.editingId = null;
+      setText('editor-heading', 'New Piece');
+      ['f-title', 'f-composer', 'f-rehearsal', 'f-normvec', 'f-notes', 'f-hpitch', 'f-htimbre', 'f-hphys', 'f-vpitch', 'f-vtimbre', 'f-vgroup'].forEach(id => {
+        setVal(id, '');
+      });
+      setVal('f-corpus', 'BBB');
+      setVal('f-binwidth', '0.05');
+      const autoNormEl = $('f-autonorm');
+      if (autoNormEl) autoNormEl.checked = true;
+      renderSidebar();
+      updateFormLiveStatus();
+    }
+
+    function saveCurrentPiece(openHeatmapAfter = false) {
+      const snap = getFormPieceSnapshot();
+      if (!snap.title) {
+        showToast('Enter a title before saving.');
+        const titleEl = $('f-title');
+        if (titleEl) titleEl.focus();
+        return;
+      }
+
+      if (state.editingId) {
+        const idx = state.pieces.findIndex(p => p.id === state.editingId);
+        if (idx >= 0) state.pieces[idx] = { ...snap, id: state.editingId };
+      } else {
+        const newId = 'piece_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        state.pieces.push({ ...snap, id: newId });
+        state.editingId = newId;
+      }
+
+      safeSaveState();
+      setText('editor-heading', `Editing: ${snap.title}`);
+      refreshAllUI();
+      showToast(`Saved "${snap.title}".`);
+
+      if (openHeatmapAfter) {
+        populateHeatmapSelect(state.editingId);
+        switchTab('heatmap');
+      }
+    }
+
+    // =========================================================================
+    // 8. TAB 2: HEATMAP STUDIO (BRIGHT R-W-G + TWO-SIDED BLACK-GREY-WHITE)
+    // =========================================================================
+    let lastHeatmapState = null;
+
+    function populateHeatmapSelect(preferredId = null) {
+      const sel = $('hm-piece');
+      if (!sel) return;
+      const current = preferredId || sel.value || state.editingId || (state.pieces[0] && state.pieces[0].id) || '';
+      sel.innerHTML = state.pieces.map(p =>
+        `<option value="${p.id}">[${p.corpus}] ${escapeHtml(p.title)}</option>`
+      ).join('');
+      if (current && state.pieces.some(p => p.id === current)) sel.value = current;
+    }
+
+    // Two-sided piecewise greyscale luminance (0 = Black / Min Fit, 128 = Mid Fit, 255 = White / Max Fit)
+    function getGreyscaleLuminance(val, minV, midV, maxV) {
+      if (val <= midV) {
+        const span = Math.max(1e-6, midV - minV);
+        const t = clamp((val - minV) / span, 0, 1);
+        return Math.round(t * 128);
+      } else {
+        const span = Math.max(1e-6, maxV - midV);
+        const t = clamp((val - midV) / span, 0, 1);
+        return Math.round(128 + t * 127);
+      }
+    }
+
+    function valueToColor(val, minV, midV, maxV, greyscale = false) {
+      if (val === null || !Number.isFinite(val)) {
+        return greyscale ? '#e5e7eb' : '#f1f5f9';
+      }
+      if (greyscale) {
+        const g = getGreyscaleLuminance(val, minV, midV, maxV);
+        return `rgb(${g},${g},${g})`;
+      }
+      // Original bright Red (#b91c1c = 185,28,28) -> White (255,255,255) -> Bright Green (#15803d = 21,128,61)
+      if (val >= midV) {
+        const span = Math.max(1e-6, maxV - midV);
+        const t = clamp((val - midV) / span, 0, 1);
+        const r = Math.round(255 + t * (21 - 255));
+        const g = Math.round(255 + t * (128 - 255));
+        const b = Math.round(255 + t * (61 - 255));
+        return `rgb(${r},${g},${b})`;
+      } else {
+        const span = Math.max(1e-6, midV - minV);
+        const t = clamp((midV - val) / span, 0, 1);
+        const r = Math.round(255 + t * (185 - 255));
+        const g = Math.round(255 + t * (28 - 255));
+        const b = Math.round(255 + t * (28 - 255));
+        return `rgb(${r},${g},${b})`;
+      }
+    }
+
+    function getGridBounds(grid, scaleMode, valMode) {
+      if (scaleMode === 'fixed' && valMode === 'z') {
+        return { min: -2.5, mid: 0, max: 2.5 };
+      }
+      if (scaleMode === 'fixed' && valMode === 'pct') {
+        return { min: 0, mid: 50, max: 100 };
+      }
+      let min = Infinity, max = -Infinity, sum = 0, cnt = 0;
+      for (let r = 0; r < grid.length; r++) {
+        for (let c = 0; c < grid[r].length; c++) {
+          const v = grid[r][c];
+          if (v !== null && Number.isFinite(v)) {
+            if (v < min) min = v;
+            if (v > max) max = v;
+            sum += v;
+            cnt++;
+          }
+        }
+      }
+      if (cnt === 0) return { min: -1, mid: 0, max: 1 };
+      const mean = sum / cnt;
+      if (Math.abs(max - min) < 1e-6) return { min: mean - 1, mid: mean, max: mean + 1 };
+      return { min, mid: mean, max };
+    }
+
+    function drawHeatmapCanvas(canvas, colorGrid, displayGrid, piece, parsed, opts) {
+      if (!canvas) return null;
+      const { cellW, scaleMode, valMode, showNumbers, greyscale } = opts;
+      const M = colorGrid[0].length;
+      const R = 28;
+      const labelW = 136;
+      const rehH = 22;
+      const measH = 18;
+      const headerH = rehH + measH;
+      const rowH = 19;
+
+      const cssW = labelW + M * cellW + 2;
+      const cssH = headerH + R * rowH + 2;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      canvas.style.width = cssW + 'px';
+      canvas.style.height = cssH + 'px';
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      const bounds = getGridBounds(colorGrid, scaleMode, 'z');
+      const parts = getPartsForCorpus(piece.corpus);
+
+      // Header bands
+      ctx.fillStyle = '#f2f8f3';
+      ctx.fillRect(0, 0, cssW, headerH);
+      ctx.strokeStyle = '#b9d4be';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, rehH); ctx.lineTo(cssW, rehH);
+      ctx.moveTo(0, headerH); ctx.lineTo(cssW, headerH);
+      ctx.moveTo(labelW, 0); ctx.lineTo(labelW, cssH);
+      ctx.stroke();
+
+      // Rehearsal Marks (clipped to section width so labels never overlap)
+      const marks = parsed.rehearsalMarks || [];
+      ctx.font = '700 11px "Times New Roman", Times, Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < marks.length; i++) {
+        const startM = clamp(marks[i].measure, 1, M);
+        const endM = (i + 1 < marks.length) ? clamp(marks[i + 1].measure - 1, startM, M) : M;
+        const x0 = labelW + (startM - 1) * cellW;
+        const x1 = labelW + endM * cellW;
+        ctx.strokeStyle = '#b9d4be';
+        ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0, headerH); ctx.stroke();
+
+        const secW = Math.max(0, x1 - x0);
+        if (secW >= 8) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x0 + 1, 0, Math.max(0, secW - 2), rehH);
+          ctx.clip();
+          ctx.fillStyle = '#1b4332';
+          ctx.fillText(marks[i].label, (x0 + x1) / 2, rehH / 2);
+          ctx.restore();
+        }
+      }
+
+      // Measure Numbers (adaptive step for narrow cell widths 2px..48px)
+      ctx.font = '400 10px "Times New Roman", Times, Georgia, serif';
+      ctx.fillStyle = '#3d5246';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      let step = 1;
+      if (cellW <= 4) step = 20;
+      else if (cellW <= 7) step = 10;
+      else if (cellW < 14) step = 5;
+      else if (cellW < 20) step = 2;
+
+      for (let c = 0; c < M; c++) {
+        if (c === 0 || (c + 1) % step === 0) {
+          ctx.fillText(String(c + 1), labelW + c * cellW + cellW / 2, rehH + measH / 2);
+        }
+      }
+
+      // Rows & Cells
+      for (let r = 0; r < R; r++) {
+        const y = headerH + r * rowH;
+        ctx.fillStyle = r % 2 === 0 ? '#ffffff' : '#f2f8f3';
+        ctx.fillRect(0, y, labelW - 1, rowH);
+        ctx.font = '400 11px "Times New Roman", Times, Georgia, serif';
+        ctx.fillStyle = '#13221a';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(parts[r], labelW - 8, y + rowH / 2);
+
+        for (let c = 0; c < M; c++) {
+          const x = labelW + c * cellW;
+          const cv = colorGrid[r][c];
+          const dv = displayGrid[r][c];
+          const isNull = (cv === null || !Number.isFinite(cv));
+
+          ctx.fillStyle = valueToColor(cv, bounds.min, bounds.mid, bounds.max, greyscale);
+          ctx.fillRect(x, y, cellW, rowH);
+
+          // In Greyscale mode, draw a subtle faint diagonal line across null cells so missing data is distinct from Max Fit White
+          if (greyscale && isNull) {
+            ctx.strokeStyle = 'rgba(107, 114, 128, 0.45)';
+            ctx.lineWidth = 0.75;
+            ctx.beginPath();
+            ctx.moveTo(x, y + rowH);
+            ctx.lineTo(x + cellW, y);
+            ctx.stroke();
+          }
+
+          if (showNumbers && cellW >= 18 && dv !== null && Number.isFinite(dv)) {
+            ctx.font = '400 9px "Times New Roman", Times, Georgia, serif';
+            let textColor = '#000000';
+            if (!isNull) {
+              if (greyscale) {
+                const lum = getGreyscaleLuminance(cv, bounds.min, bounds.mid, bounds.max);
+                textColor = lum < 140 ? '#ffffff' : '#000000';
+              } else {
+                const darkBg = (cv > bounds.mid + (bounds.max - bounds.mid) * 0.62) ||
+                               (cv < bounds.mid - (bounds.mid - bounds.min) * 0.62);
+                textColor = darkBg ? '#ffffff' : '#000000';
+              }
+            }
+            ctx.fillStyle = textColor;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const txt = valMode === 'pct' ? Math.round(dv) + '%' : dv.toFixed(2);
+            ctx.fillText(txt, x + cellW / 2, y + rowH / 2);
+          }
+        }
+
+        ctx.strokeStyle = 'rgba(27, 67, 50, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, y + rowH); ctx.lineTo(cssW, y + rowH); ctx.stroke();
+      }
+
+      // Rehearsal vertical guides
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.24)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < marks.length; i++) {
+        const startM = clamp(marks[i].measure, 1, M);
+        if (startM > 1) {
+          const x0 = labelW + (startM - 1) * cellW;
+          ctx.beginPath(); ctx.moveTo(x0, headerH); ctx.lineTo(x0, cssH); ctx.stroke();
+        }
+      }
+
+      // Crisp subtle 1px border around the heatmap grid area so pure white Max Fit cells remain cleanly bounded
+      ctx.strokeStyle = '#9ca3af';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(labelW + 0.5, headerH + 0.5, M * cellW, R * rowH);
+
+      return { labelW, headerH, rowH, cellW, M, R, bounds };
+    }
+
+    function updateHeatmapLegend(greyscale) {
+      const minEl = $('hm-legend-min');
+      const maxEl = $('hm-legend-max');
+      const barEl = $('hm-legend-bar');
+      if (!minEl || !maxEl || !barEl) return;
+
+      if (greyscale) {
+        minEl.textContent = 'Min Fit (Black)';
+        minEl.className = 'font-bold text-[#000000] whitespace-nowrap';
+        maxEl.textContent = 'Max Fit (White)';
+        maxEl.className = 'font-bold text-[#1b4332] whitespace-nowrap';
+        barEl.style.background = 'linear-gradient(to right, #000000, #808080, #ffffff)';
+      } else {
+        minEl.textContent = 'Min Fit (Red)';
+        minEl.className = 'font-bold text-[#b91c1c] whitespace-nowrap';
+        maxEl.textContent = 'Max Fit (Green)';
+        maxEl.className = 'font-bold text-[#15803d] whitespace-nowrap';
+        barEl.style.background = 'linear-gradient(to right, #b91c1c, #ffffff, #15803d)';
+      }
+    }
+
+    function renderHeatmapStudio() {
+      const pieceId = getVal('hm-piece');
+      const piece = state.pieces.find(p => p.id === pieceId);
+      const card2 = $('hm-card-2');
+      const hmNotesEl = $('hm-piece-notes');
+
+      const greyscale = getChecked('hm-greyscale', false);
+      updateHeatmapLegend(greyscale);
+
+      if (!piece) {
+        setHtml('hm-stats-strip', '<span class="text-[#3d5246]">No piece selected.</span>');
+        if (card2) card2.classList.add('hidden');
+        if (hmNotesEl) {
+          hmNotesEl.value = '';
+          hmNotesEl.disabled = true;
+        }
+        setText('hm-notes-label', 'Piece Notes');
+        return;
+      }
+
+      if (hmNotesEl) {
+        hmNotesEl.disabled = false;
+        hmNotesEl.value = piece.notes || '';
+      }
+      setText('hm-notes-label', `Piece Notes — ${piece.title}`);
+
+      const mode = getVal('hm-mode', 'same');
+      const layer = getVal('hm-layer', 'combined');
+      const refNorm = getVal('hm-refnorm', 'piece');
+      const smooth = getVal('hm-smooth', 'full');
+      const scaleMode = getVal('hm-scale', 'relative');
+      const valMode = getVal('hm-valmode', 'z');
+      const loocv = getChecked('hm-loocv', true);
+      const showNumbers = getChecked('hm-numbers', false);
+      const cellW = parseInt(getVal('hm-zoom', '20'), 10) || 20;
+
+      setText('hm-zoom-val', `${cellW}px`);
+
+      const homeCorpus = piece.corpus;
+      const otherCorpus = homeCorpus === 'BBB' ? 'TSA' : 'BBB';
+
+      const evalHome = evaluatePieceAgainstCorpus(piece, homeCorpus, loocv, refNorm);
+      const evalOther = evaluatePieceAgainstCorpus(piece, otherCorpus, loocv, refNorm);
+
+      const zHomeRaw = buildLayerGrid(evalHome, layer, 'z');
+      const zOtherRaw = buildLayerGrid(evalOther, layer, 'z');
+      const zDiffRaw = zHomeRaw.map((row, r) => row.map((v, c) => (v !== null && zOtherRaw[r][c] !== null) ? (v - zOtherRaw[r][c]) : null));
+
+      const dHomeRaw = buildLayerGrid(evalHome, layer, valMode);
+      const dOtherRaw = buildLayerGrid(evalOther, layer, valMode);
+
+      const cHome = smoothGrid(zHomeRaw, smooth, piece.corpus);
+      const cOther = smoothGrid(zOtherRaw, smooth, piece.corpus);
+      const cDiff = smoothGrid(zDiffRaw, smooth, piece.corpus);
+
+      const dHome = smoothGrid(dHomeRaw, smooth, piece.corpus);
+      const dOther = smoothGrid(dOtherRaw, smooth, piece.corpus);
+
+      const sameFit = getSummaryFitForLayer(evalHome.summary, layer);
+      const otherFit = getSummaryFitForLayer(evalOther.summary, layer);
+      const delta = sameFit - otherFit;
+      const deltaCls = delta >= 0 ? 'text-[#15803d]' : 'text-[#b91c1c]';
+      const layerLabel = LAYER_LABELS[layer] || layer;
+
+      setHtml('hm-stats-strip', `
+        <div><span class="text-[#3d5246]">Layer:</span> <strong>${escapeHtml(layerLabel)}</strong></div>
+        <span class="text-[#b9d4be]">|</span>
+        <div><span class="text-[#3d5246]">Same (${homeCorpus}):</span> <strong>${sameFit.toFixed(3)}</strong></div>
+        <span class="text-[#b9d4be]">|</span>
+        <div><span class="text-[#3d5246]">Other (${otherCorpus}):</span> <strong>${otherFit.toFixed(3)}</strong></div>
+        <span class="text-[#b9d4be]">|</span>
+        <div><span class="text-[#3d5246]">Delta:</span> <strong class="${deltaCls}">${delta >= 0 ? '+' : ''}${delta.toFixed(3)}</strong></div>
+      `);
+
+      const canvas1 = $('hm-canvas-1');
+      const canvas2 = $('hm-canvas-2');
+      const drawOpts = { cellW, scaleMode, valMode, showNumbers, greyscale };
+
+      let c1, d1, ev1, title1;
+      if (mode === 'same') {
+        c1 = cHome; d1 = dHome; ev1 = evalHome;
+        title1 = `${piece.title} — ${homeCorpus}`;
+        if (card2) card2.classList.add('hidden');
+      } else if (mode === 'other') {
+        c1 = cOther; d1 = dOther; ev1 = evalOther;
+        title1 = `${piece.title} — ${otherCorpus}`;
+        if (card2) card2.classList.add('hidden');
+      } else if (mode === 'diff') {
+        c1 = cDiff; d1 = cDiff; ev1 = evalHome;
+        title1 = `${piece.title} — ${homeCorpus} − ${otherCorpus}`;
+        if (card2) card2.classList.add('hidden');
+      } else {
+        c1 = cHome; d1 = dHome; ev1 = evalHome;
+        title1 = `${piece.title} — ${homeCorpus}`;
+        if (card2) card2.classList.remove('hidden');
+      }
+
+      setText('hm-title-1-text', title1);
+      setText('hm-subtitle-1', `${evalHome.parsed.M} mm · ${layerLabel}`);
+      const geom1 = drawHeatmapCanvas(canvas1, c1, d1, piece, evalHome.parsed, drawOpts);
+
+      let geom2 = null;
+      if (mode === 'stacked') {
+        setText('hm-title-2-text', `${piece.title} — ${otherCorpus}`);
+        setText('hm-subtitle-2', `${evalHome.parsed.M} mm · ${layerLabel}`);
+        geom2 = drawHeatmapCanvas(canvas2, cOther, dOther, piece, evalOther.parsed, drawOpts);
+      }
+
+      lastHeatmapState = {
+        piece, mode, layer, smooth, valMode, greyscale,
+        c1, d1, ev1, geom1,
+        c2: mode === 'stacked' ? cOther : null,
+        d2: mode === 'stacked' ? dOther : null,
+        ev2: evalOther, geom2
+      };
+    }
+
+    function getRehearsalSectionForMeasure(marks, m1Based) {
+      if (!marks || marks.length === 0) return '—';
+      let sec = marks[0].label;
+      for (let i = 0; i < marks.length; i++) {
+        if (marks[i].measure <= m1Based) sec = marks[i].label;
+      }
+      return sec;
+    }
+
+    function showTooltipForClientPoint(canvas, which, clientX, clientY) {
+      const tooltip = $('hm-tooltip');
+      if (!tooltip || !lastHeatmapState || !canvas) return;
+      const geom = which === 1 ? lastHeatmapState.geom1 : lastHeatmapState.geom2;
+      const grid = which === 1 ? lastHeatmapState.d1 : lastHeatmapState.d2;
+      const ev = which === 1 ? lastHeatmapState.ev1 : lastHeatmapState.ev2;
+      if (!geom || !grid || !ev) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const c = Math.floor((clientX - rect.left - geom.labelW) / geom.cellW);
+      const r = Math.floor((clientY - rect.top - geom.headerH) / geom.rowH);
+
+      if (c < 0 || c >= geom.M || r < 0 || r >= geom.R) {
+        tooltip.classList.add('hidden');
+        return;
+      }
+
+      const piece = lastHeatmapState.piece;
+      const parts = getPartsForCorpus(piece.corpus);
+      const val = grid[r][c];
+      const parsed = ev.parsed;
+      const sec = getRehearsalSectionForMeasure(parsed.rehearsalMarks, c + 1);
+      const layerLabel = LAYER_LABELS[lastHeatmapState.layer] || lastHeatmapState.layer;
+
+      const fmt = (x, d = 3) => (x === null || !Number.isFinite(x)) ? '—' : x.toFixed(d);
+      const vp = parsed.vPitch[c] || {};
+      const vt = parsed.vTimbre[c] || {};
+      const vg = parsed.vGroup[c] || {};
+
+      tooltip.innerHTML = `
+        <div class="font-bold text-[#1b4332] border-b border-[#d4e8d8] pb-1 mb-1.5 flex items-center justify-between">
+          <span>${escapeHtml(parts[r])} · m. ${c + 1}</span>
+          <span class="bg-[#f2f8f3] border border-[#b9d4be] px-1.5 py-0.5 text-[11px]">Sec: ${escapeHtml(sec)}</span>
+        </div>
+        <div class="flex items-center justify-between mb-2 px-2 py-1 bg-[#e4f1e7] border border-[#b9d4be]">
+          <span class="font-bold text-[#1b4332]">${escapeHtml(layerLabel)} (${lastHeatmapState.valMode}):</span>
+          <strong class="text-[#143628]">${val === null ? '—' : (lastHeatmapState.valMode === 'pct' ? val.toFixed(1) + '%' : val.toFixed(3))}</strong>
+        </div>
+        <div class="space-y-0.5 text-[11px] border-t border-[#d4e8d8] pt-1.5">
+          <div class="flex justify-between"><span class="text-[#3d5246]">H. Pitch d=${fmt(parsed.hPitchDist[r], 2)}:</span><span>Z=${fmt(ev.hZ.hPitch[r])}</span></div>
+          <div class="flex justify-between"><span class="text-[#3d5246]">H. Timbre (${parsed.hTimbre[r] ?? '—'}):</span><span>Z=${fmt(ev.hZ.hTimbre[r])}</span></div>
+          <div class="flex justify-between"><span class="text-[#3d5246]">H. Phys (${parsed.hPhys[r] ?? '—'}):</span><span>Z=${fmt(ev.hZ.hPhys[r])}</span></div>
+          <div class="flex justify-between"><span class="text-[#3d5246]">V. Pitch d=${fmt(vp.dist, 2)} ${escapeHtml(vp.state || '')}:</span><span>p=${fmt(ev.vProb.vPitch[c], 4)} Z=${fmt(ev.vZ.vPitch[c], 2)}</span></div>
+          <div class="flex justify-between"><span class="text-[#3d5246]">V. Timbre ${escapeHtml(vt.state || '—')}:</span><span>p=${fmt(ev.vProb.vTimbre[c], 4)} Z=${fmt(ev.vZ.vTimbre[c], 2)}</span></div>
+          <div class="flex justify-between"><span class="text-[#3d5246]">V. Group ${escapeHtml(vg.state || '—')}:</span><span>p=${fmt(ev.vProb.vGroup[c], 4)} Z=${fmt(ev.vZ.vGroup[c], 2)}</span></div>
+        </div>
+      `;
+
+      const tx = Math.min(window.innerWidth - 328, clientX + 12);
+      const ty = Math.min(window.innerHeight - 230, clientY + 12);
+      tooltip.style.left = Math.max(8, tx) + 'px';
+      tooltip.style.top = Math.max(8, ty) + 'px';
+      tooltip.classList.remove('hidden');
+    }
+
+    function attachCanvasInspect(canvasId, which) {
+      const canvas = $(canvasId);
+      if (!canvas) return;
+
+      canvas.addEventListener('mousemove', e => {
+        showTooltipForClientPoint(canvas, which, e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('click', e => {
+        showTooltipForClientPoint(canvas, which, e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse') {
+          showTooltipForClientPoint(canvas, which, e.clientX, e.clientY);
+        }
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        const tooltip = $('hm-tooltip');
+        if (tooltip) tooltip.classList.add('hidden');
+      });
+    }
+
+    // =========================================================================
+    // 9. TAB 3: CORPUS FIT ANALYTICS & PITCH PROFILE COMPARISON
+    // =========================================================================
+    function computeAnalyticsRows(pitchRefMode) {
+      return state.pieces.map(p => {
+        const evalB = evaluatePieceAgainstCorpus(p, 'BBB', true, pitchRefMode);
+        const evalT = evaluatePieceAgainstCorpus(p, 'TSA', true, pitchRefMode);
+        const homeFit = p.corpus === 'BBB' ? evalB.summary.overallZ : evalT.summary.overallZ;
+        const otherFit = p.corpus === 'BBB' ? evalT.summary.overallZ : evalB.summary.overallZ;
+        const winner = evalB.summary.overallZ >= evalT.summary.overallZ ? 'BBB' : 'TSA';
+        return {
+          id: p.id, title: p.title, corpus: p.corpus, measures: evalB.parsed.M,
+          b: evalB.summary, t: evalT.summary,
+          homeFit, otherFit, overallDelta: homeFit - otherFit,
+          winner, fitsOwn: winner === p.corpus
+        };
+      });
+    }
+
+    function renderAnalyticsTab() {
+      const pitchRefMode = getVal('hm-refnorm', 'piece');
+      setText('analytics-refnorm-badge', `Ref: ${pitchRefMode === 'corpus' ? 'Corpus Mean' : 'Piece Norm'}`);
+
+      const rows = computeAnalyticsRows(pitchRefMode);
+
+      const buildCard = corpus => {
+        const subset = rows.filter(r => r.corpus === corpus);
+        const avgM = subset.length ? subset.reduce((s, r) => s + r.measures, 0) / subset.length : 0;
+        const avgWithin = subset.length ? subset.reduce((s, r) => s + r.homeFit, 0) / subset.length : 0;
+        const avgCross = subset.length ? subset.reduce((s, r) => s + r.otherFit, 0) / subset.length : 0;
+        const pctOwn = subset.length ? (subset.filter(r => r.fitsOwn).length / subset.length) * 100 : 0;
+        return `
+          <div class="panel p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-sm font-bold text-[#1b4332]">${corpus === 'BBB' ? 'British Brass Band (BBB)' : 'Salvation Army Brass Band (TSA)'}</h3>
+              <span class="text-xs px-2 py-0.5 bg-[#f2f8f3] border border-[#b9d4be]">${subset.length} pieces · avg ${avgM.toFixed(1)} mm</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[#d4e8d8] text-xs">
+              <div><div class="text-[#3d5246]">Within-Corpus Fit</div><div class="font-bold text-sm mt-0.5">${avgWithin.toFixed(3)}</div></div>
+              <div><div class="text-[#3d5246]">Cross-Corpus Fit</div><div class="font-bold text-sm mt-0.5">${avgCross.toFixed(3)}</div></div>
+              <div><div class="text-[#3d5246]">Own-Corpus Match</div><div class="font-bold text-sm text-[#1b4332] mt-0.5">${pctOwn.toFixed(0)}%</div></div>
+            </div>
+          </div>`;
+      };
+      setHtml('analytics-cards', buildCard('BBB') + buildCard('TSA'));
+
+      const bbbMean = computeCorpusMeanNormVec(state.pieces.filter(p => p.corpus === 'BBB'));
+      const tsaMean = computeCorpusMeanNormVec(state.pieces.filter(p => p.corpus === 'TSA'));
+      const crossDist = manhattanDistance(bbbMean, tsaMean);
+      setText('pitch-profile-dist', `Manhattan Dist: ${crossDist.toFixed(4)}`);
+
+      const maxBar = Math.max(0.05, ...bbbMean, ...tsaMean);
+      setHtml('pitch-profile-chart', PC_LABELS.map((lbl, i) => {
+        const hb = Math.round((bbbMean[i] / maxBar) * 100);
+        const ht = Math.round((tsaMean[i] / maxBar) * 100);
+        return `
+          <div class="flex flex-col items-center h-full justify-end">
+            <div class="w-full flex items-end justify-center gap-0.5 h-32">
+              <div class="w-1/2 bg-[#1b4332]" style="height:${hb}%;" title="BBB ${lbl}: ${(bbbMean[i] * 100).toFixed(1)}%"></div>
+              <div class="w-1/2 bg-[#6fa884]" style="height:${ht}%;" title="TSA ${lbl}: ${(tsaMean[i] * 100).toFixed(1)}%"></div>
+            </div>
+            <div class="text-xs font-bold text-[#13221a] mt-1.5">${lbl}</div>
+          </div>`;
+      }).join(''));
+
+      const { key, dir } = state.analyticsSort;
+      rows.sort((a, b) => (typeof a[key] === 'string' ? a[key].localeCompare(b[key]) * dir : (a[key] - b[key]) * dir));
+
+      const tbody = $('analytics-tbody');
+      if (!tbody) return;
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" class="py-10 text-center text-xs text-[#3d5246]">No pieces.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const winCls = r.fitsOwn ? 'bg-[#e4f1e7] text-[#143628] border-[#234e38]' : 'bg-[#fdf2f2] text-[#991b1b] border-[#d6a5a5]';
+        return `
+          <tr class="hover:bg-[#f2f8f3]">
+            <td class="py-2 px-3 font-bold whitespace-nowrap">${escapeHtml(r.title)}</td>
+            <td class="py-2 px-2">${r.corpus}</td>
+            <td class="py-2 px-2 text-right">${r.measures}</td>
+            <td class="py-2 px-2 text-right">${r.b.hPitch.toFixed(2)} / ${r.t.hPitch.toFixed(2)}</td>
+            <td class="py-2 px-2 text-right">${r.b.hTimbre.toFixed(2)} / ${r.t.hTimbre.toFixed(2)}</td>
+            <td class="py-2 px-2 text-right">${r.b.hPhys.toFixed(2)} / ${r.t.hPhys.toFixed(2)}</td>
+            <td class="py-2 px-2 text-right">${r.b.vPitch.toFixed(2)} / ${r.t.vPitch.toFixed(2)}</td>
+            <td class="py-2 px-2 text-right">${r.b.vTimbre.toFixed(2)} / ${r.t.vTimbre.toFixed(2)}</td>
+            <td class="py-2 px-2 text-right">${r.b.vGroup.toFixed(2)} / ${r.t.vGroup.toFixed(2)}</td>
+            <td class="py-2 px-3 text-center">
+              <span class="text-xs font-bold px-2 py-0.5 border ${winCls}">
+                ${r.winner} (${r.overallDelta >= 0 ? '+' : ''}${r.overallDelta.toFixed(2)})
+              </span>
+            </td>
+            <td class="py-2 px-3 text-right">
+              <button type="button" data-hm-id="${r.id}" class="an-hm-btn btn-secondary px-2 py-1 text-xs">Heatmap</button>
+            </td>
+          </tr>`;
+      }).join('');
+
+      tbody.querySelectorAll('.an-hm-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          populateHeatmapSelect(btn.dataset.hmId);
+          switchTab('heatmap');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 10. TAB 4: TRANSITION MATRICES
+    // =========================================================================
+    let lastMatrixExport = null;
+
+    function renderMatricesTab() {
+      const corpus = getVal('mx-corpus', 'BBB');
+      const varKey = getVal('mx-var', 'vPitch');
+      const view = getVal('mx-view', 'joint');
+      const topN = getVal('mx-topn', '20');
+      const pitchRefMode = getVal('hm-refnorm', 'piece');
+
+      setText('mx-refnorm-badge', `Ref: ${pitchRefMode === 'corpus' ? 'Corpus Mean' : 'Piece Norm'}`);
+
+      const pieces = state.pieces.filter(p => p.corpus === corpus);
+      const overrideRefVec = (varKey === 'vPitch' && pitchRefMode === 'corpus') ? computeCorpusMeanNormVec(pieces) : null;
+      const mx = buildTransitionMatrix(pieces, varKey, overrideRefVec);
+
+      let states = mx.states.slice();
+      if (topN !== 'all') {
+        const limit = parseInt(topN, 10) || 20;
+        states.sort((a, b) => (mx.rowTotals.get(b) || 0) - (mx.rowTotals.get(a) || 0));
+        states = states.slice(0, limit).sort();
+      }
+
+      setText('mx-meta', `${states.length}/${mx.states.length} states · ${mx.totalTransitions} transitions`);
+
+      const wrap = $('mx-table-wrap');
+      if (!wrap) return;
+      if (states.length === 0) {
+        wrap.innerHTML = `<div class="py-12 text-center text-xs text-[#3d5246]">No transitions recorded.</div>`;
+        lastMatrixExport = null;
+        return;
+      }
+
+      let maxVal = 0;
+      states.forEach(a => states.forEach(b => {
+        const v = view === 'joint' ? mx.getJointProb(a, b) : (view === 'conditional' ? mx.getCondProb(a, b) : mx.getCount(a, b));
+        if (v > maxVal) maxVal = v;
+      }));
+
+      const colSums = new Array(states.length).fill(0);
+      let grandTotal = 0;
+
+      let html = `<table class="border-collapse text-xs w-max min-w-full">
+        <thead>
+          <tr class="bg-[#e4f1e7] border-b border-[#b9d4be]">
+            <th class="py-2 px-3 text-left sticky left-0 top-0 z-20 bg-[#e4f1e7] border-r border-[#b9d4be] text-[#1b4332]">From \\ To</th>
+            ${states.map(s => `<th class="py-2 px-2.5 text-right sticky top-0 z-10 bg-[#e4f1e7] text-[#1b4332]">${escapeHtml(s)}</th>`).join('')}
+            <th class="py-2 px-2.5 text-right sticky top-0 z-10 bg-[#d4e8d8] border-l border-[#b9d4be] text-[#143628]">Row Total</th>
+          </tr>
+        </thead><tbody class="divide-y divide-[#d4e8d8]">`;
+
+      states.forEach(a => {
+        let rowSum = 0;
+        html += `<tr><td class="py-1.5 px-3 font-bold bg-[#f2f8f3] sticky left-0 z-10 border-r border-[#b9d4be] whitespace-nowrap text-[#1b4332]">${escapeHtml(a)}</td>`;
+        states.forEach((b, ci) => {
+          const val = view === 'joint' ? mx.getJointProb(a, b) : (view === 'conditional' ? mx.getCondProb(a, b) : mx.getCount(a, b));
+          rowSum += val;
+          colSums[ci] += val;
+          const alpha = (val > 0 && maxVal > 0) ? (0.08 + 0.45 * (val / maxVal)) : 0;
+          const bg = alpha > 0 ? `background-color: rgba(27, 67, 50, ${alpha.toFixed(3)});` : '';
+          const txt = val === 0 ? '·' : (view === 'counts' ? String(val) : val.toFixed(4));
+          html += `<td class="py-1.5 px-2.5 text-right border-r border-[#e4f1e7] ${val === 0 ? 'text-[#b9d4be]' : 'text-[#13221a]'}" style="${bg}">${txt}</td>`;
+        });
+        grandTotal += rowSum;
+        html += `<td class="py-1.5 px-2.5 text-right font-bold bg-[#f2f8f3] border-l border-[#b9d4be]">${view === 'counts' ? rowSum : rowSum.toFixed(4)}</td></tr>`;
+      });
+
+      html += `<tr class="bg-[#d4e8d8] font-bold border-t border-[#b9d4be]">
+        <td class="py-2 px-3 sticky left-0 z-10 bg-[#d4e8d8] border-r border-[#b9d4be] text-[#143628]">Grand Total</td>
+        ${colSums.map(cs => `<td class="py-2 px-2.5 text-right">${view === 'counts' ? cs : cs.toFixed(4)}</td>`).join('')}
+        <td class="py-2 px-2.5 text-right border-l border-[#b9d4be]">${view === 'counts' ? grandTotal : grandTotal.toFixed(4)}</td>
+      </tr></tbody></table>`;
+
+      wrap.innerHTML = html;
+      lastMatrixExport = { corpus, varKey, view, states, mx };
+    }
+
+    // =========================================================================
+    // 11. TAB SWITCHING & GLOBAL REFRESH
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      const targetPanel = $('tab-' + tabName);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('tab-inactive', !active);
+      });
+
+      const tooltip = $('hm-tooltip');
+      if (tooltip) tooltip.classList.add('hidden');
+
+      if (tabName === 'heatmap') {
+        populateHeatmapSelect();
+        renderHeatmapStudio();
+      } else if (tabName === 'analytics') {
+        renderAnalyticsTab();
+      } else if (tabName === 'matrices') {
+        renderMatricesTab();
+      }
+    }
+
+    function refreshAllUI() {
+      updateHeaderBadges();
+      renderSidebar();
+      populateHeatmapSelect();
+      if (state.activeTab === 'heatmap') renderHeatmapStudio();
+      if (state.activeTab === 'analytics') renderAnalyticsTab();
+      if (state.activeTab === 'matrices') renderMatricesTab();
+    }
+
+    // =========================================================================
+    // 12. EVENT WIRING & INITIALIZATION (NULL-SAFE)
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      safeLoadState();
+
+      // Workspace Notes
+      setVal('workspace-notes', state.workspaceNotes || '');
+      on('workspace-notes', 'input', e => {
+        state.workspaceNotes = e.target.value;
+        safeSaveState();
+      });
+
+      // Heatmap Piece Notes (synced with piece.notes)
+      on('hm-piece-notes', 'input', e => {
+        const pieceId = getVal('hm-piece');
+        const piece = state.pieces.find(p => p.id === pieceId);
+        if (!piece) return;
+        piece.notes = e.target.value;
+        if (state.editingId === piece.id) {
+          setVal('f-notes', piece.notes);
+        }
+        safeSaveState();
+      });
+
+      // Modal
+      on('confirm-cancel', 'click', closeConfirm);
+      on('confirm-ok', 'click', () => {
+        const cb = confirmCallback;
+        closeConfirm();
+        if (cb) cb();
+      });
+
+      // Dismiss heatmap tooltip when tapping outside canvas
+      document.addEventListener('pointerdown', e => {
+        const t = e.target;
+        if (t && t.id !== 'hm-canvas-1' && t.id !== 'hm-canvas-2') {
+          const tooltip = $('hm-tooltip');
+          if (tooltip) tooltip.classList.add('hidden');
+        }
+      });
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Header Actions
+      on('btn-load-demo', 'click', () => {
+        if (state.pieces.length > 0) {
+          openConfirm('Load Demo', 'Replace current pieces with 8 demo works (4 BBB, 4 TSA)?', () => loadRandomDemoCorpus(false));
+        } else {
+          loadRandomDemoCorpus(false);
+        }
+      });
+      on('btn-add-random', 'click', appendOneRandomPiece);
+
+      on('btn-export-json', 'click', () => {
+        downloadTextFile('orchestration_corpus_vectors.json', JSON.stringify({
+          pieces: state.pieces,
+          workspaceNotes: state.workspaceNotes
+        }, null, 2), 'application/json');
+        showToast('Exported JSON.');
+      });
+
+      on('input-import-json', 'change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (!data || !Array.isArray(data.pieces)) throw new Error('Invalid JSON');
+            state.pieces = data.pieces;
+            if (typeof data.workspaceNotes === 'string') {
+              state.workspaceNotes = data.workspaceNotes;
+              setVal('workspace-notes', state.workspaceNotes);
+            }
+            safeSaveState();
+            if (state.pieces.length > 0) loadPieceIntoForm(state.pieces[0].id);
+            else clearFormForNew();
+            refreshAllUI();
+            showToast(`Imported ${state.pieces.length} pieces.`);
+          } catch (err) {
+            showToast('Import failed.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      on('btn-clear-all', 'click', () => {
+        openConfirm('Clear All', 'Remove all pieces from this workspace?', () => {
+          state.pieces = [];
+          safeSaveState();
+          clearFormForNew();
+          refreshAllUI();
+          showToast('Cleared all pieces.');
+        });
+      });
+
+      // Sidebar search & filter
+      on('sidebar-search', 'input', e => {
+        state.sidebarSearch = e.target.value;
+        renderSidebar();
+      });
+      document.querySelectorAll('.sidebar-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sidebarFilter = btn.dataset.filter;
+          document.querySelectorAll('.sidebar-filter-btn').forEach(b => {
+            b.className = b === btn
+              ? 'sidebar-filter-btn flex-1 py-1.5 text-xs font-bold bg-[#1b4332] text-white border border-[#1b4332]'
+              : 'sidebar-filter-btn flex-1 py-1.5 text-xs bg-white border border-[#b9d4be] text-[#13221a] hover:bg-[#e4f1e7]';
+          });
+          renderSidebar();
+        });
+      });
+
+      // Form buttons
+      on('btn-new-piece', 'click', clearFormForNew);
+      on('btn-save-piece', 'click', () => saveCurrentPiece(false));
+      on('btn-save-open-hm', 'click', () => saveCurrentPiece(true));
+
+      on('btn-auto-normvec', 'click', () => {
+        const snap = getFormPieceSnapshot();
+        const parsed = parsePiece({ ...snap, normPitchRaw: '' });
+        setVal('f-normvec', formatVectorFull(parsed.pieceNormVec));
+        updateFormLiveStatus();
+        showToast('Computed normative vector.');
+      });
+
+      // Live form parsing
+      ['f-corpus', 'f-binwidth', 'f-autonorm', 'f-rehearsal', 'f-normvec', 'f-hpitch', 'f-htimbre', 'f-hphys', 'f-vpitch', 'f-vtimbre', 'f-vgroup'].forEach(id => {
+        on(id, 'input', updateFormLiveStatus);
+        on(id, 'change', updateFormLiveStatus);
+      });
+
+      // Chunk Appender
+      on('btn-append-chunk', 'click', () => {
+        const appendField = (taId, srcId) => {
+          const val = getVal(srcId).trim();
+          if (!val) return false;
+          const ta = $(taId);
+          if (!ta) return false;
+          ta.value = ta.value.trim() ? `${ta.value.trim()} || ${val}` : val;
+          setVal(srcId, '');
+          return true;
+        };
+        let count = 0;
+        if (appendField('f-vpitch', 'chunk-vpitch')) count++;
+        if (appendField('f-vtimbre', 'chunk-vtimbre')) count++;
+        if (appendField('f-vgroup', 'chunk-vgroup')) count++;
+        if (count > 0) {
+          updateFormLiveStatus();
+          showToast(`Appended to ${count} field(s).`);
+        }
+      });
+
+      // Preview subtabs
+      document.querySelectorAll('.prev-subtab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.prevtab;
+          state.previewSubTab = t;
+          const hPanel = $('preview-h-panel');
+          const vPanel = $('preview-v-panel');
+          if (hPanel) hPanel.classList.toggle('hidden', t !== 'h');
+          if (vPanel) vPanel.classList.toggle('hidden', t !== 'v');
+          document.querySelectorAll('.prev-subtab').forEach(b => {
+            b.className = b === btn
+              ? 'prev-subtab px-3 py-1.5 text-xs font-bold bg-[#1b4332] text-white border border-[#1b4332]'
+              : 'prev-subtab px-3 py-1.5 text-xs bg-white border border-[#b9d4be] text-[#13221a] hover:bg-[#f2f8f3]';
+          });
+        });
+      });
+
+      // Heatmap controls (including Greyscale & Zoom input+change)
+      ['hm-piece', 'hm-mode', 'hm-layer', 'hm-refnorm', 'hm-smooth', 'hm-scale', 'hm-valmode', 'hm-loocv', 'hm-numbers', 'hm-greyscale'].forEach(id => {
+        on(id, 'change', renderHeatmapStudio);
+      });
+      on('hm-zoom', 'input', renderHeatmapStudio);
+      on('hm-zoom', 'change', renderHeatmapStudio);
+
+      // Synced scroll in Stacked mode
+      const s1 = $('hm-scroll-1');
+      const s2 = $('hm-scroll-2');
+      let syncing = false;
+      if (s1 && s2) {
+        s1.addEventListener('scroll', () => { if (!syncing) { syncing = true; s2.scrollLeft = s1.scrollLeft; syncing = false; } });
+        s2.addEventListener('scroll', () => { if (!syncing) { syncing = true; s1.scrollLeft = s2.scrollLeft; syncing = false; } });
+      }
+
+      attachCanvasInspect('hm-canvas-1', 1);
+      attachCanvasInspect('hm-canvas-2', 2);
+
+      // Heatmap Exports
+      on('btn-hm-png', 'click', () => {
+        const canvas1 = $('hm-canvas-1');
+        if (!lastHeatmapState || !canvas1) return;
+        const link = document.createElement('a');
+        link.download = `${lastHeatmapState.piece.title.replace(/[^a-z0-9]+/gi, '_')}_heatmap.png`;
+        link.href = canvas1.toDataURL('image/png');
+        link.click();
+        showToast('Exported PNG.');
+      });
+
+      on('btn-hm-csv', 'click', () => {
+        if (!lastHeatmapState) return;
+        const { piece, d1 } = lastHeatmapState;
+        const parts = getPartsForCorpus(piece.corpus);
+        const M = d1[0].length;
+        const lines = [['Part', ...Array.from({ length: M }, (_, i) => `m${i + 1}`)].map(csvCell).join(',')];
+        for (let r = 0; r < 28; r++) {
+          lines.push([parts[r], ...d1[r].map(v => (v === null ? '' : v.toFixed(4)))].map(csvCell).join(','));
+        }
+        downloadTextFile(`${piece.title.replace(/[^a-z0-9]+/gi, '_')}_grid.csv`, lines.join('\n'), 'text/csv;charset=utf-8');
+        showToast('Exported CSV.');
+      });
+
+      // Analytics Sort & Export
+      document.querySelectorAll('.sort-th').forEach(th => {
+        th.addEventListener('click', () => {
+          const k = th.dataset.sort;
+          if (state.analyticsSort.key === k) state.analyticsSort.dir *= -1;
+          else state.analyticsSort = { key: k, dir: 1 };
+          renderAnalyticsTab();
+        });
+      });
+
+      on('btn-export-analytics-csv', 'click', () => {
+        const rows = computeAnalyticsRows(getVal('hm-refnorm', 'piece'));
+        const header = ['Title', 'Corpus', 'Measures', 'HPitch_BBB', 'HPitch_TSA', 'HTimbre_BBB', 'HTimbre_TSA', 'HPhys_BBB', 'HPhys_TSA', 'VPitch_BBB', 'VPitch_TSA', 'VTimbre_BBB', 'VTimbre_TSA', 'VGroup_BBB', 'VGroup_TSA', 'Winner', 'Delta'];
+        const lines = [header.join(',')];
+        rows.forEach(r => {
+          lines.push([
+            r.title, r.corpus, r.measures,
+            r.b.hPitch.toFixed(4), r.t.hPitch.toFixed(4),
+            r.b.hTimbre.toFixed(4), r.t.hTimbre.toFixed(4),
+            r.b.hPhys.toFixed(4), r.t.hPhys.toFixed(4),
+            r.b.vPitch.toFixed(4), r.t.vPitch.toFixed(4),
+            r.b.vTimbre.toFixed(4), r.t.vTimbre.toFixed(4),
+            r.b.vGroup.toFixed(4), r.t.vGroup.toFixed(4),
+            r.winner, r.overallDelta.toFixed(4)
+          ].map(csvCell).join(','));
+        });
+        downloadTextFile('corpus_fit_analytics.csv', lines.join('\n'), 'text/csv;charset=utf-8');
+        showToast('Exported CSV.');
+      });
+
+      // Matrices controls & Export
+      ['mx-corpus', 'mx-var', 'mx-view', 'mx-topn'].forEach(id => {
+        on(id, 'change', renderMatricesTab);
+      });
+
+      on('btn-export-matrix-csv', 'click', () => {
+        if (!lastMatrixExport) return;
+        const { corpus, varKey, view, states, mx } = lastMatrixExport;
+        const lines = [['From\\To', ...states].map(csvCell).join(',')];
+        states.forEach(a => {
+          const vals = states.map(b => {
+            const v = view === 'joint' ? mx.getJointProb(a, b) : (view === 'conditional' ? mx.getCondProb(a, b) : mx.getCount(a, b));
+            return view === 'counts' ? String(v) : v.toFixed(6);
+          });
+          lines.push([a, ...vals].map(csvCell).join(','));
+        });
+        downloadTextFile(`${corpus}_${varKey}_${view}_matrix.csv`, lines.join('\n'), 'text/csv;charset=utf-8');
+        showToast('Exported CSV.');
+      });
+
+      // Initial load
+      if (state.pieces.length > 0) {
+        loadPieceIntoForm(state.pieces[0].id);
+        refreshAllUI();
+      } else {
+        loadRandomDemoCorpus(true);
+      }
+    });
+  </script>
+</body>
+</html>
