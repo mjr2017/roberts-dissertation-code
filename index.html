@@ -792,15 +792,24 @@
     }
 
     async function verifyToken(token) {
-      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/vnd.github+json'
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json'
+          }
+        });
+        if (res.status === 401) return { ok: false, reason: '401: Token rejected (bad or expired).' };
+        if (res.status === 404) return { ok: false, reason: `404: Repo "${GH_OWNER}/${GH_REPO}" not found.` };
+        if (!res.ok) return { ok: false, reason: `HTTP ${res.status}: GitHub API error.` };
+        const repo = await res.json();
+        if (!repo.permissions || !repo.permissions.push) {
+          return { ok: false, reason: 'Token valid, but lacks write access to this repo.' };
         }
-      });
-      if (!res.ok) return false;
-      const repo = await res.json();
-      return Boolean(repo.permissions && repo.permissions.push);
+        return { ok: true, reason: '' };
+      } catch (e) {
+        return { ok: false, reason: 'Network error reaching GitHub API.' };
+      }
     }
 
     async function publishDataToGitHub(payload, commitMsg = 'Update data.json') {
@@ -3047,9 +3056,9 @@
       const submitToken = async () => {
         const entered = getVal('token-input').trim();
         if (!entered) return;
-        const valid = await verifyToken(entered);
-        if (!valid) {
-          showToast('Invalid token or missing write access.');
+        const result = await verifyToken(entered);
+        if (!result.ok) {
+          showToast(result.reason);
           return;
         }
         ghToken = entered;
