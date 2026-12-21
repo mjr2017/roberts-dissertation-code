@@ -2248,7 +2248,7 @@
 
     function drawHeatmapCanvas(canvas, colorGrid, displayGrid, piece, parsed, opts) {
       if (!canvas) return null;
-      const { cellW, scaleMode, valMode, showNumbers, greyscale } = opts;
+      const { cellW, scaleMode, valMode, showNumbers, greyscale, colorMode = 'fit' } = opts;
       const M = colorGrid[0].length;
       const R = 28;
       const labelW = 136;
