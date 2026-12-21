@@ -2107,15 +2107,28 @@
       }
     }
 
-    function valueToColor(val, minV, midV, maxV, greyscale = false) {
+    function valueToColor(val, minV, midV, maxV, greyscale = false, colorMode = 'fit') {
       if (val === null || !Number.isFinite(val)) {
         return greyscale ? '#e5e7eb' : '#f1f5f9';
+      }
+      if (colorMode === 'absdiff') {
+        const span = Math.max(1e-6, maxV - minV);
+        const t = clamp((val - minV) / span, 0, 1);
+        if (greyscale) {
+          const g = Math.round(255 * (1 - t));
+          return `rgb(${g},${g},${g})`;
+        }
+        // Sequential White (255,255,255 = 0 agreement) -> Deep Purple (#6b21a8 = 107,33,168 = max gap)
+        const r = Math.round(255 + t * (107 - 255));
+        const g = Math.round(255 + t * (33 - 255));
+        const b = Math.round(255 + t * (168 - 255));
+        return `rgb(${r},${g},${b})`;
       }
       if (greyscale) {
         const g = getGreyscaleLuminance(val, minV, midV, maxV);
         return `rgb(${g},${g},${g})`;
       }
-      // Original bright Red (#b91c1c = 185,28,28) -> White (255,255,255) -> Bright Green (#15803d = 21,128,61)
+      // Bright Red (#b91c1c = 185,28,28) -> White (255,255,255) -> Bright Green (#15803d = 21,128,61)
       if (val >= midV) {
         const span = Math.max(1e-6, maxV - midV);
         const t = clamp((val - midV) / span, 0, 1);
@@ -2133,7 +2146,40 @@
       }
     }
 
-    function getGridBounds(grid, scaleMode, valMode) {
+    function getGridBounds(grid, scaleMode, valMode, colorMode = 'fit') {
+      if (colorMode === 'absdiff') {
+        if (scaleMode === 'fixed') return { min: 0, mid: 1.25, max: 2.5 };
+        let max = 0, cnt = 0;
+        for (let r = 0; r < grid.length; r++) {
+          for (let c = 0; c < grid[r].length; c++) {
+            const v = grid[r][c];
+            if (v !== null && Number.isFinite(v)) {
+              if (v > max) max = v;
+              cnt++;
+            }
+          }
+        }
+        if (cnt === 0 || max < 1e-6) return { min: 0, mid: 0.5, max: 1 };
+        return { min: 0, mid: max / 2, max };
+      }
+
+      if (colorMode === 'diff') {
+        if (scaleMode === 'fixed') return { min: -2.5, mid: 0, max: 2.5 };
+        let maxAbs = 0, cnt = 0;
+        for (let r = 0; r < grid.length; r++) {
+          for (let c = 0; c < grid[r].length; c++) {
+            const v = grid[r][c];
+            if (v !== null && Number.isFinite(v)) {
+              const a = Math.abs(v);
+              if (a > maxAbs) maxAbs = a;
+              cnt++;
+            }
+          }
+        }
+        if (cnt === 0 || maxAbs < 1e-6) return { min: -1, mid: 0, max: 1 };
+        return { min: -maxAbs, mid: 0, max: maxAbs };
+      }
+
       if (scaleMode === 'fixed' && valMode === 'z') {
         return { min: -2.5, mid: 0, max: 2.5 };
       }
@@ -2157,6 +2203,48 @@
       if (Math.abs(max - min) < 1e-6) return { min: mean - 1, mid: mean, max: mean + 1 };
       return { min, mid: mean, max };
     }
+
+    function computeGridComparisonStats(gridA, gridB) {
+      let n = 0, sumAbs = 0, sumSq = 0, flips = 0, sumA = 0, sumB = 0;
+      const pairs = [];
+      for (let r = 0; r < gridA.length; r++) {
+        for (let c = 0; c < gridA[r].length; c++) {
+          const a = gridA[r][c];
+          const b = gridB[r][c];
+          if (a !== null && Number.isFinite(a) && b !== null && Number.isFinite(b)) {
+            const d = a - b;
+            sumAbs += Math.abs(d);
+            sumSq += d * d;
+            if ((a > 0 && b < 0) || (a < 0 && b > 0)) flips++;
+            sumA += a;
+            sumB += b;
+            pairs.push([a, b]);
+            n++;
+          }
+        }
+      }
+      if (n === 0) return { n: 0, mae: null, rmse: null, flips: 0, flipPct: 0, r: null };
+      const meanA = sumA / n;
+      const meanB = sumB / n;
+      let num = 0, denA = 0, denB = 0;
+      for (let i = 0; i < n; i++) {
+        const da = pairs[i][0] - meanA;
+        const db = pairs[i][1] - meanB;
+        num += da * db;
+        denA += da * da;
+        denB += db * db;
+      }
+      const den = Math.sqrt(denA * denB);
+      return {
+        n,
+        mae: sumAbs / n,
+        rmse: Math.sqrt(sumSq / n),
+        flips,
+        flipPct: (flips / n) * 100,
+        r: den > 1e-12 ? num / den : null
+      };
+    }
+
 
     function drawHeatmapCanvas(canvas, colorGrid, displayGrid, piece, parsed, opts) {
       if (!canvas) return null;
