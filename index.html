@@ -2345,10 +2345,10 @@
           const dv = displayGrid[r][c];
           const isNull = (cv === null || !Number.isFinite(cv));
 
-          ctx.fillStyle = valueToColor(cv, bounds.min, bounds.mid, bounds.max, greyscale);
+          ctx.fillStyle = valueToColor(cv, bounds.min, bounds.mid, bounds.max, greyscale, colorMode);
           ctx.fillRect(x, y, cellW, rowH);
 
-          // In Greyscale mode, draw a subtle faint diagonal line across null cells so missing data is distinct from Max Fit White
+          // In Greyscale mode, draw a subtle faint diagonal line across null cells so missing data is distinct from White
           if (greyscale && isNull) {
             ctx.strokeStyle = 'rgba(107, 114, 128, 0.45)';
             ctx.lineWidth = 0.75;
@@ -2362,7 +2362,10 @@
             ctx.font = '400 9px "Times New Roman", Times, Georgia, serif';
             let textColor = '#000000';
             if (!isNull) {
-              if (greyscale) {
+              if (colorMode === 'absdiff') {
+                const t = clamp((cv - bounds.min) / Math.max(1e-6, bounds.max - bounds.min), 0, 1);
+                textColor = t > 0.55 ? '#ffffff' : '#000000';
+              } else if (greyscale) {
                 const lum = getGreyscaleLuminance(cv, bounds.min, bounds.mid, bounds.max);
                 textColor = lum < 140 ? '#ffffff' : '#000000';
               } else {
@@ -2374,7 +2377,7 @@
             ctx.fillStyle = textColor;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            const txt = valMode === 'pct' ? Math.round(dv) + '%' : dv.toFixed(2);
+            const txt = (valMode === 'pct' && colorMode === 'fit') ? Math.round(dv) + '%' : dv.toFixed(2);
             ctx.fillText(txt, x + cellW / 2, y + rowH / 2);
           }
         }
