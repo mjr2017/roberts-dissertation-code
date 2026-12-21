@@ -2638,8 +2638,8 @@
           <span class="bg-[#f2f8f3] border border-[#b9d4be] px-1.5 py-0.5 text-[11px]">Sec: ${escapeHtml(sec)}</span>
         </div>
         <div class="flex items-center justify-between mb-2 px-2 py-1 bg-[#e4f1e7] border border-[#b9d4be]">
-          <span class="font-bold text-[#1b4332]">${escapeHtml(layerLabel)} (${lastHeatmapState.valMode}):</span>
-          <strong class="text-[#143628]">${val === null ? '—' : (lastHeatmapState.valMode === 'pct' ? val.toFixed(1) + '%' : val.toFixed(3))}</strong>
+          <span class="font-bold text-[#1b4332]">${escapeHtml(layerLabel)} (${lastHeatmapState.mode === 'absdiff' ? '|ΔZ|' : (lastHeatmapState.mode === 'diff' ? 'ΔZ' : lastHeatmapState.valMode)}):</span>
+          <strong class="text-[#143628]">${val === null ? '—' : ((lastHeatmapState.valMode === 'pct' && lastHeatmapState.mode !== 'diff' && lastHeatmapState.mode !== 'absdiff') ? val.toFixed(1) + '%' : val.toFixed(3))}</strong>
         </div>
         <div class="space-y-0.5 text-[11px] border-t border-[#d4e8d8] pt-1.5">
           <div class="flex justify-between"><span class="text-[#3d5246]">H. Pitch d=${fmt(parsed.hPitchDist[r], 2)}:</span><span>Z=${fmt(ev.hZ.hPitch[r])}</span></div>
