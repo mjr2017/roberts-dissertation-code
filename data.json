@@ -178,7 +178,7 @@
       "corpus": "TSA",
       "binWidth": 0.05,
       "autoNormalize": true,
-      "rehearsalRaw": "",
+      "rehearsalRaw": "Beginning:1, A:14, B:30, C:40, D:58, E:66, F:81, G:93, H:98, I:113",
       "normPitchRaw": "",
       "notes": "",
       "raw": {
