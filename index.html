@@ -2406,11 +2406,43 @@
       return { labelW, headerH, rowH, cellW, M, R, bounds };
     }
 
-    function updateHeatmapLegend(greyscale) {
+    function updateHeatmapLegend(greyscale, mode = 'same', homeCorpus = 'Home', otherCorpus = 'Other') {
       const minEl = $('hm-legend-min');
       const maxEl = $('hm-legend-max');
       const barEl = $('hm-legend-bar');
       if (!minEl || !maxEl || !barEl) return;
+
+      if (mode === 'absdiff') {
+        minEl.textContent = '0 Match (White)';
+        minEl.className = 'font-bold text-[#3d5246] whitespace-nowrap';
+        if (greyscale) {
+          maxEl.textContent = 'Max Gap (Black)';
+          maxEl.className = 'font-bold text-[#000000] whitespace-nowrap';
+          barEl.style.background = 'linear-gradient(to right, #ffffff, #000000)';
+        } else {
+          maxEl.textContent = 'Max Gap (Purple)';
+          maxEl.className = 'font-bold text-[#6b21a8] whitespace-nowrap';
+          barEl.style.background = 'linear-gradient(to right, #ffffff, #6b21a8)';
+        }
+        return;
+      }
+
+      if (mode === 'diff') {
+        if (greyscale) {
+          minEl.textContent = `${otherCorpus} Better (Black)`;
+          minEl.className = 'font-bold text-[#000000] whitespace-nowrap';
+          maxEl.textContent = `${homeCorpus} Better (White)`;
+          maxEl.className = 'font-bold text-[#1b4332] whitespace-nowrap';
+          barEl.style.background = 'linear-gradient(to right, #000000, #808080, #ffffff)';
+        } else {
+          minEl.textContent = `${otherCorpus} Better (Red)`;
+          minEl.className = 'font-bold text-[#b91c1c] whitespace-nowrap';
+          maxEl.textContent = `${homeCorpus} Better (Green)`;
+          maxEl.className = 'font-bold text-[#15803d] whitespace-nowrap';
+          barEl.style.background = 'linear-gradient(to right, #b91c1c, #ffffff, #15803d)';
+        }
+        return;
+      }
 
       if (greyscale) {
         minEl.textContent = 'Min Fit (Black)';
@@ -2433,10 +2465,11 @@
       const card2 = $('hm-card-2');
       const hmNotesEl = $('hm-piece-notes');
 
+      const mode = getVal('hm-mode', 'same');
       const greyscale = getChecked('hm-greyscale', false);
-      updateHeatmapLegend(greyscale);
 
       if (!piece) {
+        updateHeatmapLegend(greyscale, mode);
         setHtml('hm-stats-strip', '<span class="text-[#3d5246]">No piece selected.</span>');
         if (card2) card2.classList.add('hidden');
         if (hmNotesEl) {
@@ -2453,7 +2486,6 @@
       }
       setText('hm-notes-label', `Piece Notes — ${piece.title}`);
 
-      const mode = getVal('hm-mode', 'same');
       const layer = getVal('hm-layer', 'combined');
       const refNorm = getVal('hm-refnorm', 'piece');
       const smooth = getVal('hm-smooth', 'full');
@@ -2467,6 +2499,7 @@
 
       const homeCorpus = piece.corpus;
       const otherCorpus = homeCorpus === 'BBB' ? 'TSA' : 'BBB';
+      updateHeatmapLegend(greyscale, mode, homeCorpus, otherCorpus);
 
       const evalHome = evaluatePieceAgainstCorpus(piece, homeCorpus, loocv, refNorm);
       const evalOther = evaluatePieceAgainstCorpus(piece, otherCorpus, loocv, refNorm);
@@ -2474,6 +2507,8 @@
       const zHomeRaw = buildLayerGrid(evalHome, layer, 'z');
       const zOtherRaw = buildLayerGrid(evalOther, layer, 'z');
       const zDiffRaw = zHomeRaw.map((row, r) => row.map((v, c) => (v !== null && zOtherRaw[r][c] !== null) ? (v - zOtherRaw[r][c]) : null));
+      const zAbsDiffRaw = zDiffRaw.map(row => row.map(v => (v !== null ? Math.abs(v) : null)));
+      const comp = computeGridComparisonStats(zHomeRaw, zOtherRaw);
 
       const dHomeRaw = buildLayerGrid(evalHome, layer, valMode);
       const dOtherRaw = buildLayerGrid(evalOther, layer, valMode);
@@ -2481,6 +2516,7 @@
       const cHome = smoothGrid(zHomeRaw, smooth, piece.corpus);
       const cOther = smoothGrid(zOtherRaw, smooth, piece.corpus);
       const cDiff = smoothGrid(zDiffRaw, smooth, piece.corpus);
+      const cAbsDiff = smoothGrid(zAbsDiffRaw, smooth, piece.corpus);
 
       const dHome = smoothGrid(dHomeRaw, smooth, piece.corpus);
       const dOther = smoothGrid(dOtherRaw, smooth, piece.corpus);
@@ -2499,11 +2535,21 @@
         <div><span class="text-[#3d5246]">Other (${otherCorpus}):</span> <strong>${otherFit.toFixed(3)}</strong></div>
         <span class="text-[#b9d4be]">|</span>
         <div><span class="text-[#3d5246]">Delta:</span> <strong class="${deltaCls}">${delta >= 0 ? '+' : ''}${delta.toFixed(3)}</strong></div>
+        <span class="text-[#b9d4be]">|</span>
+        <div><span class="text-[#3d5246]">MAE:</span> <strong>${comp.mae !== null ? comp.mae.toFixed(3) : '—'}</strong></div>
+        <span class="text-[#b9d4be]">|</span>
+        <div><span class="text-[#3d5246]">RMSE:</span> <strong>${comp.rmse !== null ? comp.rmse.toFixed(3) : '—'}</strong></div>
+        <span class="text-[#b9d4be]">|</span>
+        <div><span class="text-[#3d5246]">Flips:</span> <strong>${comp.flips} (${comp.flipPct.toFixed(0)}%)</strong></div>
+        <span class="text-[#b9d4be]">|</span>
+        <div><span class="text-[#3d5246]">r:</span> <strong>${comp.r !== null ? comp.r.toFixed(3) : '—'}</strong></div>
       `);
 
       const canvas1 = $('hm-canvas-1');
       const canvas2 = $('hm-canvas-2');
-      const drawOpts = { cellW, scaleMode, valMode, showNumbers, greyscale };
+      const colorMode1 = (mode === 'diff' || mode === 'absdiff') ? mode : 'fit';
+      const drawOpts1 = { cellW, scaleMode, valMode, showNumbers, greyscale, colorMode: colorMode1 };
+      const drawOpts2 = { cellW, scaleMode, valMode, showNumbers, greyscale, colorMode: 'fit' };
 
       let c1, d1, ev1, title1;
       if (mode === 'same') {
@@ -2514,9 +2560,13 @@
         c1 = cOther; d1 = dOther; ev1 = evalOther;
         title1 = `${piece.title} — ${otherCorpus}`;
         if (card2) card2.classList.add('hidden');
+      } else if (mode === 'absdiff') {
+        c1 = cAbsDiff; d1 = cAbsDiff; ev1 = evalHome;
+        title1 = `${piece.title} — |${homeCorpus} − ${otherCorpus}|`;
+        if (card2) card2.classList.add('hidden');
       } else if (mode === 'diff') {
         c1 = cDiff; d1 = cDiff; ev1 = evalHome;
-        title1 = `${piece.title} — ${homeCorpus} − ${otherCorpus}`;
+        title1 = `${piece.title} — ${homeCorpus} − ${otherCorpus} (0-Centered)`;
         if (card2) card2.classList.add('hidden');
       } else {
         c1 = cHome; d1 = dHome; ev1 = evalHome;
@@ -2526,13 +2576,13 @@
 
       setText('hm-title-1-text', title1);
       setText('hm-subtitle-1', `${evalHome.parsed.M} mm · ${layerLabel}`);
-      const geom1 = drawHeatmapCanvas(canvas1, c1, d1, piece, evalHome.parsed, drawOpts);
+      const geom1 = drawHeatmapCanvas(canvas1, c1, d1, piece, evalHome.parsed, drawOpts1);
 
       let geom2 = null;
       if (mode === 'stacked') {
         setText('hm-title-2-text', `${piece.title} — ${otherCorpus}`);
         setText('hm-subtitle-2', `${evalHome.parsed.M} mm · ${layerLabel}`);
-        geom2 = drawHeatmapCanvas(canvas2, cOther, dOther, piece, evalOther.parsed, drawOpts);
+        geom2 = drawHeatmapCanvas(canvas2, cOther, dOther, piece, evalOther.parsed, drawOpts2);
       }
 
       lastHeatmapState = {
